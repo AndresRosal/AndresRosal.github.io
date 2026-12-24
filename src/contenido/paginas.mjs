@@ -250,7 +250,7 @@ ${videoteca(videos.calleja, i, _('Vídeos', 'Videos'))}
 
 function esquema(_) {
   const box = (x, y, w, t, s = '', c = '') => `<g class="${c}"><rect x="${x}" y="${y}" width="${w}" height="62" rx="3"/><text x="${x + w / 2}" y="${y + (s ? 27 : 37)}">${t}</text>${s ? `<text class="s" x="${x + w / 2}" y="${y + 47}">${s}</text>` : ''}</g>`;
-  return `<div class="scroll"><svg class="wires" viewBox="0 0 1040 300" role="img" aria-label="${_('Esquema: la batería se divide en dos ramas, una con un UBEC para los servos y otra con un convertidor para la Raspberry Pi', 'Diagram: the battery splits into two branches, one with a UBEC for the servos and one with a converter for the Raspberry Pi')}">
+  return `<div class="scroll" tabindex="0"><svg class="wires" viewBox="0 0 1040 300" role="img" aria-label="${_('Esquema: la batería se divide en dos ramas, una con un UBEC para los servos y otra con un convertidor para la Raspberry Pi', 'Diagram: the battery splits into two branches, one with a UBEC for the servos and one with a converter for the Raspberry Pi')}">
   <path class="p" d="M170 150H230M370 150H410V66H450M410 150V234H450M630 66H690M630 234H690M870 66H910"/>
   <path class="d" d="M760 203V97M870 234H910"/>
   ${box(10, 119, 160, _('Batería 2S', '2S battery'), _('7,4 V, 2200 mAh', '7.4 V, 2200 mAh'))}

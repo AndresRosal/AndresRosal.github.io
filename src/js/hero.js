@@ -195,13 +195,13 @@ const draw = () => renderer.render(scene, camera);
 
 function layout() {
   resize();
-  const w = canvas.clientWidth, h = canvas.clientHeight, wide = w > 820;
+  const w = canvas.clientWidth, h = canvas.clientHeight, wide = !matchMedia('(max-width: 820px), (max-width: 1200px) and (max-aspect-ratio: 11/10)').matches;
   turn.rotation.y = wide ? -2.2 : -2.0;
   turn.position.set(0, 0, 0);
-  const dist = wide ? 1.28 : 1.22 * Math.max(1, 0.95 / (w / h));
+  const dist = wide ? 1.28 * Math.max(1, 1.62 / (w / h)) : 1.22 * Math.max(1, 0.95 / (w / h));
   camera.position.set(0, 0.5, dist);
   camera.lookAt(0, wide ? 0.15 : 0.14, 0);
-  camera.setViewOffset(w, h, wide ? -w * 0.21 : -w * 0.1, 0, w, h);
+  camera.setViewOffset(w, h, wide ? -w * 0.215 : -w * 0.1, 0, w, h);
   camera.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
 }

@@ -7,7 +7,7 @@ import { inicio, calleja, tfg, futbolin, laboratorio, scara, noEncontrada } from
 const SITE = 'https://andresrosal.github.io';
 fs.rmSync('assets/js', { recursive: true, force: true });
 await build({
-  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin', 'tfg-mapa', 'scara', 'escribe', 'lab/particulas', 'lab/planificar', 'lab/linea', 'lab/potencial', 'lab/mapear'].map((n) => `src/js/${n}.js`), outbase: 'src/js',
+  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin', 'tfg-mapa', 'scara', 'escribe', 'barrera', 'lab/particulas', 'lab/planificar', 'lab/linea', 'lab/potencial', 'lab/mapear'].map((n) => `src/js/${n}.js`), outbase: 'src/js',
   bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', outdir: 'assets/js', chunkNames: 'c-[hash]', logLevel: 'warning',
 });
 await build({ entryPoints: ['src/estilo.css'], bundle: true, minify: true, outfile: 'assets/estilo.css', external: ['*.woff2'], logLevel: 'warning' });
@@ -100,7 +100,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 </header>
 <main id="contenido">
 ${body}
-</main>
+${siguiente(slug, _, pre)}</main>
 <footer class="contact" id="contacto">
   <div class="wrap">
     <h2>${_('¿Hablamos?', 'Shall we talk?')}</h2>
@@ -117,4 +117,13 @@ ${body}
 </body>
 </html>
 `;
+}
+
+// Al final de cada proyecto, el paso al siguiente
+function siguiente(slug, _, pre) {
+  const orden = [['calleja/', _('Calleja sube escalones con dos patas', 'Calleja climbs steps on two legs'), 'floor'], ['tfg/', _('Un robot que va a lo que le pides', 'A robot that goes to what you ask for'), 'blue'], ['futbolin/', _('Un futbolín que quiere jugar solo', 'A football table that wants to play by itself'), 'green'], ['scara/', _('Tres en raya contra un brazo', 'Noughts and crosses against an arm'), 'floor'], ['laboratorio/', _('Cinco algoritmos para tocar', 'Five algorithms to play with'), 'yellow']];
+  const k = orden.findIndex(([s]) => s === slug);
+  if (k < 0) return '';
+  const [s, t, c] = orden[(k + 1) % orden.length];
+  return `<a class="next ${c}" href="${pre}${s}"><span class="wrap">${_('Sigue por aquí', 'Keep going')}<b>${t}</b></span></a>\n`;
 }

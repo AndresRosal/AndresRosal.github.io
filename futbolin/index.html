@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0u8vhc">
+<link rel="stylesheet" href="/assets/estilo.css?my0ubqer">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0u8vhc"></script>
+<script type="module" src="/assets/js/main.js?my0ubqer"></script>
 </head>
 <body class="in green">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -66,6 +66,23 @@
   </dl>
 </section>
 
+<section class="floor goal">
+  <div class="wrap">
+    <div class="about-it">
+      <h2>Un gol no es un gol hasta que lo dice el filtro</h2>
+      <p>Cuando la bola corta el haz, el sensor duda y la señal salta varias veces. Sin filtro, un gol puede contar por cuatro. Con demasiado filtro, los tiros fuertes no cuentan.</p>
+      <p>Por eso son 2 ms. La señal de aquí está simulada; prueba a cambiarlos.</p>
+    </div>
+    <div class="bench" id="barrera" data-load="barrera.js">
+      <script type="application/json">{"go":"Ahí va…","ok":"Un gol, y cuenta uno","many":"Un gol, y cuenta {n}","miss":"Gol, pero no se ha enterado"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Señal de la barrera infrarroja al pasar la bola"></canvas>
+      <div class="knobs"><button type="button" class="btn" data-shoot>Meter un gol</button><label class="knob">Filtro<input type="range" name="ms" min="0" max="16" step="0.5" value="2"><output>2</output></label><label class="knob">Velocidad de la bola<input type="range" name="vel" min="1" max="8" step="1" value="3"><output>3</output></label></div>
+      <dl class="tally"><div><dt>Goles de verdad</dt><dd data-n>0</dd></div><div><dt>Contados sin filtro</dt><dd data-n>0</dd></div><div><dt>Contados con filtro</dt><dd data-n>0</dd></div></dl>
+    </div>
+  </div>
+</section>
+
 
 
 <section class="wrap block duo alto">
@@ -78,6 +95,7 @@
     <p>Lo hacemos entre varios socios de Robotech. Yo coordino el proyecto y el diseño. <a href="https://github.com/RoboTech-URJC/Futbolin">Ver el repositorio del equipo</a></p>
   </div>
 </section>
+<a class="next floor" href="/scara/"><span class="wrap">Sigue por aquí<b>Tres en raya contra un brazo</b></span></a>
 </main>
 <footer class="contact" id="contacto">
   <div class="wrap">

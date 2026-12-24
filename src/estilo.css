@@ -221,6 +221,24 @@ th { font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: 600; }
 .fine { margin-top: 4rem; font-size: .95rem; color: #b9bec5; max-width: 80ch; }
 
+/* Siguiente proyecto */
+.next { display: block; text-decoration: none; font-weight: 600; background: var(--floor); }
+.next.blue { background: var(--blue); color: var(--white); } .next.green { background: var(--green); color: var(--white); } .next.yellow { background: var(--yellow); }
+.next .wrap { display: block; padding-block: calc(var(--gap) * .5); }
+.next b { display: block; margin-top: .4rem; font-size: clamp(1.8rem, 4.6vw, 3.8rem); font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; transition: translate .25s; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .12em; }
+.next:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+
+/* Filtro de la portería */
+.goal { padding-block: calc(var(--gap) * .7); }
+.goal > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.goal h2 { font-size: clamp(1.7rem, 2.9vw, 2.5rem); }
+.goal canvas { cursor: default; }
+.tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.tally dt { line-height: 1.3; } .tally dd { font-size: 2.4rem; font-weight: 800; font-stretch: 125%; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tally > div { display: flex; flex-direction: column; justify-content: space-between; }
+@media (max-width: 1000px) { .goal > .wrap { grid-template-columns: minmax(0, 1fr); } }
+
 /* El brazo escribe */
 .writes { position: relative; background: var(--blue); color: var(--white); overflow: hidden; }
 .writes :focus-visible { outline-color: var(--yellow); }

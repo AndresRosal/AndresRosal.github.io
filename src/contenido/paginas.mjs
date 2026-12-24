@@ -431,6 +431,23 @@ export function futbolin({ _, i, pre, videos }) {
   </dl>
 </section>
 
+<section class="floor goal">
+  <div class="wrap">
+    <div class="about-it">
+      <h2>${_('Un gol no es un gol hasta que lo dice el filtro', 'A goal is not a goal until the filter says so')}</h2>
+      <p>${_('Cuando la bola corta el haz, el sensor duda y la señal salta varias veces. Sin filtro, un gol puede contar por cuatro. Con demasiado filtro, los tiros fuertes no cuentan.', 'When the ball cuts the beam the sensor dithers and the signal jumps several times. With no filter, one goal can count as four. With too much, hard shots do not count.')}</p>
+      <p>${_('Por eso son 2 ms. La señal de aquí está simulada; prueba a cambiarlos.', 'That is why it is 2 ms. The signal here is simulated; try changing it.')}</p>
+    </div>
+    <div class="bench" id="barrera" data-load="barrera.js">
+      ${json({ go: _('Ahí va…', 'Here it goes…'), ok: _('Un gol, y cuenta uno', 'One goal, counted once'), many: _('Un gol, y cuenta {n}', 'One goal, counted {n} times'), miss: _('Gol, pero no se ha enterado', 'Goal, but it did not notice') })}
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="${_('Señal de la barrera infrarroja al pasar la bola', 'Infrared barrier signal as the ball goes through')}"></canvas>
+      <div class="knobs"><button type="button" class="btn" data-shoot>${_('Meter un gol', 'Score a goal')}</button>${perilla('ms', _('Filtro', 'Filter'), 0, 16, 0.5, 2)}${perilla('vel', _('Velocidad de la bola', 'Ball speed'), 1, 8, 1, 3)}</div>
+      <dl class="tally"><div><dt>${_('Goles de verdad', 'Real goals')}</dt><dd data-n>0</dd></div><div><dt>${_('Contados sin filtro', 'Counted with no filter')}</dt><dd data-n>0</dd></div><div><dt>${_('Contados con filtro', 'Counted with the filter')}</dt><dd data-n>0</dd></div></dl>
+    </div>
+  </div>
+</section>
+
 ${videoteca(videos.futbolin, i, _('Vídeos', 'Videos'))}
 
 <section class="wrap block duo alto">

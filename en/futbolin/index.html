@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0u8vhc">
+<link rel="stylesheet" href="/assets/estilo.css?my0ubqer">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0u8vhc"></script>
+<script type="module" src="/assets/js/main.js?my0ubqer"></script>
 </head>
 <body class="in green">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -66,6 +66,23 @@
   </dl>
 </section>
 
+<section class="floor goal">
+  <div class="wrap">
+    <div class="about-it">
+      <h2>A goal is not a goal until the filter says so</h2>
+      <p>When the ball cuts the beam the sensor dithers and the signal jumps several times. With no filter, one goal can count as four. With too much, hard shots do not count.</p>
+      <p>That is why it is 2 ms. The signal here is simulated; try changing it.</p>
+    </div>
+    <div class="bench" id="barrera" data-load="barrera.js">
+      <script type="application/json">{"go":"Here it goes…","ok":"One goal, counted once","many":"One goal, counted {n} times","miss":"Goal, but it did not notice"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Infrared barrier signal as the ball goes through"></canvas>
+      <div class="knobs"><button type="button" class="btn" data-shoot>Score a goal</button><label class="knob">Filter<input type="range" name="ms" min="0" max="16" step="0.5" value="2"><output>2</output></label><label class="knob">Ball speed<input type="range" name="vel" min="1" max="8" step="1" value="3"><output>3</output></label></div>
+      <dl class="tally"><div><dt>Real goals</dt><dd data-n>0</dd></div><div><dt>Counted with no filter</dt><dd data-n>0</dd></div><div><dt>Counted with the filter</dt><dd data-n>0</dd></div></dl>
+    </div>
+  </div>
+</section>
+
 
 
 <section class="wrap block duo alto">
@@ -78,6 +95,7 @@
     <p>Several Robotech members are building it. I coordinate the project and the design. <a href="https://github.com/RoboTech-URJC/Futbolin">See the team repository</a></p>
   </div>
 </section>
+<a class="next floor" href="/en/scara/"><span class="wrap">Keep going<b>Noughts and crosses against an arm</b></span></a>
 </main>
 <footer class="contact" id="contacto">
   <div class="wrap">

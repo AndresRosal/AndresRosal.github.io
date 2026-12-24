@@ -43,7 +43,7 @@ export default [
     alt: ['Dron simulado sobre el mar junto a una persona en el agua', 'Simulated drone over the sea next to a person in the water'], ...blog(RS + 'p2_rescate.html') },
   { id: 'scara', img: 'scara.webp', tags: 'brazos', t: ['Un SCARA que juega al tres en raya', 'A SCARA that plays noughts and crosses'],
     d: ['Proyecto de Robotech, la asociación de robótica de la URJC, en el que participo.', 'A project I take part in at Robotech, the robotics society at URJC.'],
-    alt: ['Modelo 3D de un brazo SCARA rojo y negro', '3D model of a red and black SCARA arm'] },
+    alt: ['Modelo 3D de un brazo SCARA rojo y negro', '3D model of a red and black SCARA arm'], url: 'scara/', label: ['Jugar contra él', 'Play against it'] },
   { id: 'aspiradora', img: 'asp.webp', ancho: true, tags: 'plan nav', t: ['Una aspiradora que no se deja rincones', 'A vacuum that leaves no corner behind'],
     d: ['Divide la casa en casillas, la barre en zigzag y calcula con BFS cómo volver a lo que dejó pendiente.', 'Splits the house into cells, sweeps it in zigzag and uses BFS to get back to what it left pending.'],
     alt: ['Plano de la casa con las zonas limpias en blanco y en verde', 'House map with the clean areas in white and green'], ...blog(RS + 'p1_aspiradora.html') },

@@ -74,8 +74,8 @@ const shoulder = new THREE.Vector3(0.0388, 0, 0);
 const polar = (r, az, y) => new THREE.Vector3(shoulder.x + r * Math.cos(az), y, -r * Math.sin(az));
 const colors = [0x1b46c2, 0x17191d, 0x1f7a4d];
 const box = new THREE.BoxGeometry(CUBE, CUBE, CUBE);
-const STACK = { r: 0.235, az: 1.02 };
-const cubes = [[0.25, 0.42], [0.2, 0.02], [0.27, -0.28]].map(([r, az], i) => {
+const STACK = { r: 0.19, az: 0.98 };
+const cubes = [[0.25, 0.36], [0.2, -0.02], [0.27, -0.3]].map(([r, az], i) => {
   const m = new THREE.Mesh(box, std(colors[i], 0.5));
   m.castShadow = m.receiveShadow = true;
   m.userData = { home: { r, az }, level: -1 };
@@ -136,14 +136,40 @@ hero.addEventListener('pointermove', (e) => {
   pointer = toNdc(e).clone();
   lastMove = performance.now() / 1000;
   ray.setFromCamera(ndc, camera);
-  canvas.style.cursor = ray.intersectObjects(cubes).length ? 'pointer' : '';
+  canvas.style.cursor = mine ? 'grabbing' : ray.intersectObjects(cubes).length ? 'grab' : '';
 });
 hero.addEventListener('pointerleave', () => { pointer = null; });
-canvas.addEventListener('click', (e) => {
-  ray.setFromCamera(toNdc(e), camera);
-  const h = ray.intersectObjects(cubes)[0];
-  if (h) pick(h.object);
+// Coger un bloque con el ratón o el dedo y soltarlo: el brazo va a por él
+const ground = new THREE.Plane(UP, -CUBE / 2);
+const grabbed = (e) => { ray.setFromCamera(toNdc(e), camera); return ray.intersectObjects(cubes)[0]?.object; };
+let mine = null, dragged = 0;
+canvas.addEventListener('touchstart', (e) => { if (grabbed(e.touches[0])) e.preventDefault(); }, { passive: false });
+canvas.addEventListener('pointerdown', (e) => {
+  const c = grabbed(e);
+  if (!c || plan) return;
+  mine = c; dragged = 0; canvas.setPointerCapture(e.pointerId);
 });
+canvas.addEventListener('pointermove', (e) => {
+  if (!mine || (stack.includes(mine) && mine !== stack[stack.length - 1])) return;
+  ray.setFromCamera(toNdc(e), camera);
+  if (!ray.ray.intersectPlane(ground, hit)) return;
+  turn.worldToLocal(p1.copy(hit));
+  const az = Math.atan2(-p1.z, p1.x - shoulder.x), r = Math.hypot(p1.z, p1.x - shoulder.x);
+  if (dragged++ < 3) return;
+  const h = { r: THREE.MathUtils.clamp(r, 0.16, 0.3), az: THREE.MathUtils.clamp(az, -1.5, 1.6) }, at = polar(h.r, h.az, CUBE / 2);
+  // No se puede dejar encima de otro bloque ni de la pila
+  if (cubes.some((c) => c !== mine && Math.hypot(c.position.x - at.x, c.position.z - at.z) < CUBE * 1.6) || at.distanceTo(polar(STACK.r, STACK.az, CUBE / 2)) < CUBE * 1.8) return;
+  const i = stack.indexOf(mine); if (i >= 0) stack.splice(i, 1);
+  mine.userData.home = h; mine.position.copy(at); mine.rotation.y = h.az;
+  if (calm) draw();
+});
+const letGo = () => {
+  if (!mine) return;
+  const c = mine; mine = null; pick(c);
+  if (calm) { while (plan) update(0.05, 0); draw(); }
+};
+canvas.addEventListener('pointerup', letGo);
+canvas.addEventListener('pointercancel', () => { mine = null; });
 
 const ease = (t) => t * t * (3 - 2 * t);
 function update(dt, time) {
@@ -163,7 +189,7 @@ function update(dt, time) {
     }
   } else {
     let wantPitch = -0.25, wantGrip = 0.35;
-    if (pointer && time - lastMove < 6 && scrolled < 0.4) {
+    if (pointer && !mine && time - lastMove < 6 && scrolled < 0.4) {
       // Plano vertical que mira a la cámara y pasa por delante del brazo
       n.setFromMatrixPosition(camera.matrixWorld).sub(turn.localToWorld(p1.set(0.16, 0.2, 0))).setY(0).normalize();
       plane.setFromNormalAndCoplanarPoint(n, turn.localToWorld(p1.set(0.2, 0.2, 0.05)));
@@ -212,4 +238,4 @@ for (let i = 0; i < 60; i++) update(0.05, 0);
 draw();
 hero.classList.add('ready');
 if (!calm) loop(canvas, (dt, t) => { update(dt, t); draw(); });
-window.__hero = { robot, pick, next, cubes, update, draw, camera, turn, get plan() { return plan; }, set pointer(v) { pointer = v; lastMove = 1e9; }, solve, target };
+window.__hero = { stack: () => stack.length, robot, pick, next, cubes, update, draw, camera, turn, get plan() { return plan; }, set pointer(v) { pointer = v; lastMove = 1e9; }, solve, target };

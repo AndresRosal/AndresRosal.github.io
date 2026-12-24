@@ -42,14 +42,17 @@ const juego = (_) => `
 const visor = (_) => `
 <div class="viewer" data-viewer data-load="calleja-3d.js">
   <canvas id="calleja3d" role="img" aria-label="${_('Modelo 3D de Calleja: una cabeza amarilla con dos patas. Se puede girar arrastrando.', '3D model of Calleja: a yellow head with two legs. Drag to rotate.')}"></canvas>
+  <div class="tags" aria-hidden="true"><svg></svg>${[['head_link', _('Cabeza<i>: batería y electrónica</i>', 'Head<i>: battery and electronics</i>')], ['camera_link', _('Cámara', 'Camera')], ['ultrasonic_link', _('Ultrasonidos', 'Ultrasonic<i> sensor</i>')], ['left_caster_link', _('Bola', 'Caster')], ['left_hip_servo_link', _('<i>Servo de </i>cadera', 'Hip<i> servo</i>')], ['right_femur_link', _('Fémur', 'Femur')], ['right_tibia_link', _('Tibia<i> y calcetín de goma</i>', 'Tibia<i> and rubber sock</i>')]].map(([k, t]) => `<span data-tag="${k}">${t}</span>`).join('')}</div>
   <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
   <div class="modes">
     <div class="seg" role="group" aria-label="${_('Qué mostrar', 'What to show')}">
       <button type="button" data-mode="climb" aria-pressed="true">${_('Subir', 'Climb')}</button>
       <button type="button" data-mode="crawl" aria-pressed="false">${_('Gatear', 'Crawl')}</button>
       <button type="button" data-mode="fold" aria-pressed="false">${_('Plegarse', 'Fold')}</button>
+      <button type="button" data-mode="parts" aria-pressed="false">${_('Despiece', 'Parts')}</button>
       <button type="button" data-mode="mine" aria-pressed="false">${_('Mi pieza', 'My part')}</button>
     </div>
+    <p data-note="parts" hidden>${_('Seis servos, dos sensores y dos bolas. Todo lo demás va dentro de la cabeza.', 'Six servos, two sensors and two casters. Everything else goes inside the head.')}</p>
     <p data-note="mine" hidden>${_('En amarillo, la cabeza: la diseñé yo en FreeCAD. Dentro va toda la electrónica.', 'In yellow, the head: I designed it in FreeCAD. All the electronics go inside.')}</p>
     <p data-note="climb">${_('Un escalón de 178 mm, con los movimientos que calibramos en el robot real. A seis veces su velocidad.', 'A 178 mm step, using the movements we calibrated on the real robot. At six times its speed.')}</p>
     <p data-note="crawl" hidden>${_('La cabeza se apoya en el suelo y las dos patas empujan a la vez.', 'The head rests on the floor and both legs push at once.')}</p>
@@ -57,7 +60,7 @@ const visor = (_) => `
   </div>
 </div>`;
 
-const mas = (_, i, videos) => `
+const mas = (_, i, videos, pre) => `
 <section class="more" id="mas">
   <div class="wrap">
     <h2>${_('Más robots', 'More robots')}</h2>
@@ -66,7 +69,7 @@ const mas = (_, i, videos) => `
     <ul class="grid">${proyectos.map((p) => {
       const v = videos[p.id]?.[0];
       const media = v ? `<video controls preload="none" playsinline poster="${v.poster || `/assets/img/proyectos/${p.img}`}" src="${v.src}"></video>` : `<img src="/assets/img/proyectos/${p.img}" alt="${p.alt[i]}" loading="lazy">`;
-      return `<li data-tags="${p.tags}"${p.ancho ? ' class="wide"' : ''}><div class="pic">${media}</div><h3>${p.t[i]}</h3><p>${p.d[i]}</p>${p.url ? `<a href="${p.url}">${p.label[i]}<span class="sr">: ${p.t[i]}</span></a>` : ''}</li>`;
+      return `<li data-tags="${p.tags}"${p.ancho ? ' class="wide"' : ''}><div class="pic">${media}</div><h3>${p.t[i]}</h3><p>${p.d[i]}</p>${p.url ? `<a href="${/^http/.test(p.url) ? p.url : pre + p.url}">${p.label[i]}<span class="sr">: ${p.t[i]}</span></a>` : ''}</li>`;
     }).join('')}</ul>
     <p class="also">${_('También he hecho, en equipo, <a href="https://github.com/JustoDario/ASR-DeliverPackage">un Kobuki que reparte paquetes y atiende por voz</a> (ROS 2 y behavior trees) y GuideMeNow, una web y app para que los guías turísticos hablen en tiempo real con su grupo.', 'With teammates I have also built <a href="https://github.com/JustoDario/ASR-DeliverPackage">a Kobuki that delivers parcels and takes voice orders</a> (ROS 2 and behaviour trees) and GuideMeNow, a website and app that lets tour guides talk to their group in real time.')}</p>
   </div>
@@ -90,7 +93,8 @@ export function inicio({ _, i, pre, videos }) {
     <p class="when">${_('Busco prácticas de febrero a julio de 2027.', 'Looking for an internship from February to July 2027.')}</p>
     <p class="cta"><a class="btn" href="mailto:a.rosal.2023@alumnos.urjc.es">${_('Escríbeme', 'Email me')}</a> <a class="btn line" href="/assets/cv/${_('CV-Andres-Rosal.pdf', 'CV-Andres-Rosal-EN.pdf')}">${_('Descargar CV', 'Download CV')}</a></p>
   </div>
-  <button type="button" id="arm-pick" class="pick">${_('Haz que mueva un bloque', 'Make it move a block')}</button>
+  <p class="hint">${_('Coge un bloque, suéltalo donde quieras y el brazo irá a por él', 'Grab a block, drop it wherever you like and the arm will go and get it')}</p>
+  <button type="button" id="arm-pick" class="pick">${_('Que lo haga solo', 'Let it do it alone')}</button>
 </section>
 
 <section class="fit wrap">
@@ -105,13 +109,24 @@ export function inicio({ _, i, pre, videos }) {
 </section>
 
 <div id="proyectos">
-<section class="feature floor">
-  <div class="wrap head">
-    <h2>${_('Calleja sube escalones con dos patas', 'Calleja climbs steps on two legs')}</h2>
-    <div><p>${_('Un robot sin ruedas, hecho desde cero entre cuatro para Mecatrónica. Gatea, apoya la cara contra el escalón y se empuja hacia arriba. Ha subido un escalón real de 178 mm.', 'A wheelless robot built from scratch by a team of four for our Mechatronics course. It crawls, presses its face against the step and pushes itself up. It has climbed a real 178 mm step.')}</p>
-    <a class="go" href="${pre}calleja/">${_('Ver cómo está hecho', 'See how it is made')}</a></div>
+<section class="story floor" data-story data-load="calleja-3d.js">
+  <div class="pin">
+    <canvas id="calleja3d" role="img" aria-label="${_('Calleja sube un escalón en 3D según te desplazas por la página', 'Calleja climbs a step in 3D as you scroll down the page')}"></canvas>
+    <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+    <div class="wrap">
+      <h2>${_('Calleja sube escalones con dos patas', 'Calleja climbs steps on two legs')}</h2>
+      <p>${_('Un robot sin ruedas, hecho desde cero entre cuatro para Mecatrónica. Diseñé su cabeza, su esquema eléctrico y ayudé a calibrarlo.', 'A wheelless robot built from scratch by a team of four for our Mechatronics course. I designed its head and its wiring diagram, and helped calibrate it.')}</p>
+      <a class="go" href="${pre}calleja/">${_('Ver cómo está hecho', 'See how it is made')}</a>
+      <div class="lines">
+        <p data-step="0" class="on">${_('Se acerca y se cuadra contra la pared', 'It walks up and squares itself against the wall')}</p>
+        <p data-step="1">${_('Empuja: el escalón mide 178 mm; su cabeza, 54', 'It pushes: the step is 178 mm tall; its head, 54')}</p>
+        <p data-step="2">${_('Apoya la cabeza arriba y sigue empujando desde abajo', 'It rests its head on top and keeps pushing from below')}</p>
+        <p data-step="3">${_('Recoge una pata, y luego la otra', 'It tucks in one leg, then the other')}</p>
+        <p data-step="4">${_('Y sigue andando', 'And off it goes')}</p>
+      </div>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
   </div>
-  ${visor(_)}
 </section>
 
 <section class="feature blue">
@@ -133,7 +148,21 @@ export function inicio({ _, i, pre, videos }) {
 </section>
 </div>
 
-${mas(_, i, videos)}
+<section class="labband">
+  <div class="wrap">
+    <h2>${_('Entra al laboratorio y rómpelo todo', 'Step into the lab and break things')}</h2>
+    <p class="lead">${_('Mis prácticas de robótica, funcionando en tu navegador. Sin instalar nada.', 'My robotics coursework, running in your browser. Nothing to install.')}</p>
+    <ul>
+      <li><a href="${pre}laboratorio/#particulas"><b>${_('Secuestra al robot', 'Kidnap the robot')}</b> ${_('y mira cómo averigua dónde está', 'and watch it work out where it is')}</a></li>
+      <li><a href="${pre}laboratorio/#planificar"><b>${_('Ponle paredes', 'Put up walls')}</b> ${_('y buscará otro camino', 'and it will look for another way')}</a></li>
+      <li><a href="${pre}laboratorio/#linea"><b>${_('Dibuja un circuito', 'Draw a track')}</b> ${_('y lo recorrerá', 'and it will race round it')}</a></li>
+      <li><a href="${pre}laboratorio/#mapear"><b>${_('Déjalo a oscuras', 'Leave it in the dark')}</b> ${_('y se hará su propio mapa', 'and it will draw its own map')}</a></li>
+      <li><a href="${pre}scara/"><b>${_('Juega contra un brazo', 'Play against an arm')}</b> ${_('al tres en raya', 'at noughts and crosses')}</a></li>
+    </ul>
+  </div>
+</section>
+
+${mas(_, i, videos, pre)}
 
 <section class="skills wrap" id="habilidades">
   <h2>${_('Qué sé usar y dónde lo he usado', 'What I can use and where I have used it')}</h2>
@@ -291,6 +320,30 @@ export function tfg({ _, i, pre, videos }) {
   </ol>
 </section>
 
+<section class="tryit">
+  <div class="wrap">
+    <div class="duo alto">
+      <h2>${_('Conduce tú: este es el mapa de verdad', 'You drive: this is the actual map')}</h2>
+      <p>${_('El mapa y las cuentas de mis primeras pruebas, sin simulador de por medio. Pídele un objeto, o arrastra el robot y gíralo por el círculo blanco. Donde está rosa no cabe.', 'The map and the maths of my first tests, with no simulator in between. Ask for an object, or drag the robot and turn it by the white circle. It does not fit where it is pink.')}</p>
+    </div>
+    <div class="bench" id="tfg-mapa" data-load="tfg-mapa.js">
+      ${json({ things: { trash: _('papelera', 'trash can'), fridge: _('frigorífico', 'refrigerator'), sofa: _('sofá', 'sofa'), table: _('mesa', 'table') },
+        hello: _('¿A dónde lo mandas?', 'Where do you send it?'), aim: _('El rayo busca el primer obstáculo', 'The ray looks for the first obstacle'), going: _('De camino', 'On its way'), arrived: _('Ha llegado, y mira hacia el objeto', 'It got there, and faces the object'),
+        unseen: _('Desde aquí no se ve ({o}), así que no se mueve', 'It cannot see it from here ({o}), so it stays put'), far: _('El rayo no choca con nada en 3 metros: avanza hasta ahí', 'The ray hits nothing within 3 metres: it goes that far'), nohit: _('Se queda a 3 metros: todavía no sabe seguir buscando', 'It stops at 3 metres: it cannot keep searching yet'), there: _('Ya está al lado', 'It is already next to it'), noway: _('No encuentra camino', 'It finds no way through') })}
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="${_('Mapa de la casa con el robot, el rayo y el destino', 'House map with the robot, the ray and the destination')}"></canvas>
+      <div class="knobs">
+        ${['trash', 'fridge', 'sofa', 'table'].map((k, n) => pulsa(`data-ask="${k}"`, [_('Ve a la papelera', 'Go to the trash can'), _('Ve al frigorífico', 'Go to the refrigerator'), _('Ve al sofá', 'Go to the sofa'), _('Ve a la mesa', 'Go to the table')][n])).join('')}
+      </div>
+      <div class="knobs">
+        <label class="knob">${_('Punto en la imagen', 'Point in the image')}<input type="range" name="col" min="0" max="640" step="1" value="320"></label>
+        ${pulsa('data-send', _('Mandarlo ahí', 'Send it there'))}${pulsa('data-reset', _('Volver al inicio', 'Back to start'))}
+      </div>
+      <dl class="nums"><div><dt>${_('Columna', 'Column')}</dt><dd data-num="col"></dd></div><div><dt>${_('Ángulo', 'Angle')}</dt><dd data-num="ang"></dd></div><div><dt>${_('Distancia', 'Distance')}</dt><dd data-num="dist"></dd></div></dl>
+    </div>
+  </div>
+</section>
+
 ${videoteca(videos.tfg, i, _('Vídeos', 'Videos'))}
 
 <section class="wrap block duo alto wideleft">
@@ -365,6 +418,100 @@ ${videoteca(videos.futbolin, i, _('Vídeos', 'Videos'))}
   <div>
     <h2>${_('El equipo', 'The team')}</h2>
     <p>${_('Lo hacemos entre varios socios de Robotech. Yo coordino el proyecto y el diseño.', 'Several Robotech members are building it. I coordinate the project and the design.')} <a href="https://github.com/RoboTech-URJC/Futbolin">${_('Ver el repositorio del equipo', 'See the team repository')}</a></p>
+  </div>
+</section>`,
+  };
+}
+
+const ficha = (_, { id, mod, titulo, texto, controles, dice, datos, enlace, giro }) => `
+<section class="station${giro ? ' flip' : ''}" id="${id}">
+  <div class="wrap">
+    <div class="about-it"><h2>${titulo}</h2>${texto.map((t) => `<p>${t}</p>`).join('')}${enlace ? `<p><a href="${enlace}">${_('Leer la práctica original', 'Read the original assignment (Spanish)')}</a></p>` : ''}</div>
+    <div class="bench" id="lab-${id}" data-load="${mod}.js">
+      ${json(datos)}
+      <p class="says" data-say role="status">${dice}</p>
+      <canvas role="img" aria-label="${titulo}"></canvas>
+      <div class="knobs">${controles}</div>
+    </div>
+  </div>
+</section>`;
+const perilla = (nombre, texto, min, max, paso, valor) => `<label class="knob">${texto}<input type="range" name="${nombre}" min="${min}" max="${max}" step="${paso}" value="${valor}"><output>${valor}</output></label>`;
+const pulsa = (attr, texto) => `<button type="button" class="tap" ${attr}>${texto}</button>`;
+
+export function laboratorio({ _, i, pre }) {
+  const RM = 'https://andresrosal.github.io/RoboticaMovil/', RS = 'https://andresrosal.github.io/Robtica_Servicio/';
+  const otra = pulsa('data-reset', _('Empezar de nuevo', 'Start again'));
+  return {
+    title: _('Laboratorio: algoritmos de robótica que se tocan | Andrés Rosal', 'Lab: robotics algorithms you can touch | Andrés Rosal'),
+    desc: _('Localización Monte Carlo, planificación, siguelíneas con PID, campos de potencial y mapeado, funcionando en el navegador.', 'Monte Carlo localisation, path planning, PID line following, potential fields and mapping, running in your browser.'),
+    tone: 'in lab',
+    body: `
+<section class="open lab">
+  <div class="wrap">${volver(_, pre)}
+    <h1>${_('Tócalo, a ver si lo rompes', 'Go on, try to break it')}</h1>
+    <p class="lead">${_('Cinco algoritmos de mis prácticas, reescritos para esta web. No son vídeos: se calculan en tu navegador mientras miras, así que puedes llevarles la contraria.', 'Five algorithms from my coursework, rewritten for this site. They are not videos: they run in your browser as you watch, so you can push back.')}</p>
+    <ul class="jump">
+      <li><a href="#particulas">${_('Secuestra al robot', 'Kidnap the robot')}</a></li>
+      <li><a href="#planificar">${_('Ponle paredes', 'Put walls in its way')}</a></li>
+      <li><a href="#linea">${_('Dibújale un circuito', 'Draw it a track')}</a></li>
+      <li><a href="#potencial">${_('Tiéndele una trampa', 'Set a trap')}</a></li>
+      <li><a href="#mapear">${_('Déjalo a oscuras', 'Leave it in the dark')}</a></li>
+    </ul>
+  </div>
+</section>
+${ficha(_, { id: 'particulas', mod: 'lab/particulas', titulo: _('¿Dónde estoy?', 'Where am I?'), enlace: RS + 'p5_montecarlo.html',
+    texto: [_('El robot tiene el plano de la casa, pero no sabe en qué punto está. Cada raya azul es una suposición. Al moverse, las que no cuadran con lo que ve su láser desaparecen.', 'The robot has the floor plan but does not know where it is. Every blue tick is a guess. As it moves, the ones that do not match its laser disappear.'), _('Arrástralo o secuéstralo: tendrá que volver a encontrarse. Se llama localización Monte Carlo.', 'Drag it or kidnap it: it will have to find itself again. This is Monte Carlo localisation.')],
+    dice: '', datos: { lost: _('No tiene ni idea de dónde está', 'It has no idea where it is'), near: _('Va descartando sitios', 'Ruling places out'), found: _('Ya sabe dónde está', 'It knows where it is') },
+    controles: pulsa('data-kidnap', _('Secuestrar al robot', 'Kidnap the robot')) + otra + perilla('n', _('Suposiciones', 'Guesses'), 100, 3000, 100, 1400) })}
+${ficha(_, { id: 'planificar', mod: 'lab/planificar', giro: 1, titulo: _('¿Por dónde voy?', 'Which way do I go?'), enlace: RS + 'p4_almacen.html',
+    texto: [_('Dibuja paredes, bórralas y mueve el robot o la meta. La ruta se recalcula al momento.', 'Draw walls, rub them out and move the robot or the goal. The route is recomputed on the spot.'), _('El frente de onda reparte desde la meta lo que cuesta llegar a cada celda: del amarillo, cerca, al azul, lejos. El árbol aleatorio prueba ramas a ciegas hasta que una llega.', 'The wavefront spreads the cost of reaching every cell from the goal: from yellow, near, to blue, far. The random tree tries branches blindly until one gets there.')],
+    dice: '', datos: { wave: _('Ruta de {l} celdas en {t} ms', 'Route of {l} cells in {t} ms'), rrt: _('Ruta de {l} celdas con {n} ramas', 'Route of {l} cells with {n} branches'), none: _('No hay camino: déjale un hueco', 'No way through: leave it a gap') },
+    controles: `<div class="seg" role="group" aria-label="${_('Algoritmo', 'Algorithm')}"><button type="button" data-plan="wave" aria-pressed="true">${_('Frente de onda', 'Wavefront')}</button><button type="button" data-plan="rrt" aria-pressed="false">${_('Árbol aleatorio', 'Random tree')}</button></div>` + otra })}
+${ficha(_, { id: 'linea', mod: 'lab/linea', titulo: _('Sigue la línea', 'Follow the line'), enlace: RM + 'p2_follow_line.html',
+    texto: [_('Dibuja un circuito de un trazo y suelta: el robot lo recorre con cinco sensores y un PID.', 'Draw a track in one stroke and let go: the robot follows it with five sensors and a PID.'), _('Sube la velocidad y verás para qué sirve la parte derivativa: sin ella zigzaguea y se sale. Con un robot así, de verdad, ganamos la competición de Sistemas Empotrados.', 'Raise the speed and you will see what the derivative term is for: without it, it zigzags and flies off. With a real robot like this we won the Embedded Systems competition.')],
+    dice: '', datos: { go: _('Rodando', 'Rolling'), draw: _('Cierra el circuito y suelta', 'Close the loop and let go'), short: _('Dibuja un circuito más largo', 'Draw a longer track'), off: _('Se ha salido', 'It went off the track'), lap: _('Vuelta en {t} s. Mejor: {b} s', 'Lap in {t} s. Best: {b} s') },
+    controles: perilla('kp', _('Proporcional', 'Proportional'), 0, 4, 0.1, 1.6) + perilla('kd', _('Derivativa', 'Derivative'), 0, 0.2, 0.01, 0.07) + perilla('v', _('Velocidad', 'Speed'), 10, 90, 2, 34) + otra })}
+${ficha(_, { id: 'potencial', mod: 'lab/potencial', giro: 1, titulo: _('Empujar y tirar', 'Push and pull'), enlace: RM + 'p3_obstacle_avoidance.html',
+    texto: [_('La meta tira del coche (verde), los obstáculos lo empujan (rojo) y él va hacia la suma (azul). Arrastra los obstáculos mientras circula.', 'The goal pulls the car (green), obstacles push it (red) and it heads for the sum (blue). Drag the obstacles while it drives.'), _('Es rápido y no necesita mapa, pero tiene un punto débil: si las fuerzas se anulan, se queda clavado. Tiéndele la trampa y lo verás.', 'It is fast and needs no map, but it has a weak spot: when the forces cancel out, it gets stuck. Set the trap and see.')],
+    dice: '', datos: { go: _('De camino', 'On its way'), stuck: _('Atrapado: las fuerzas se anulan. Aparta un obstáculo', 'Trapped: the forces cancel out. Move an obstacle away') },
+    controles: pulsa('data-trap', _('Tender la trampa', 'Set the trap')) + otra })}
+${ficha(_, { id: 'mapear', mod: 'lab/mapear', titulo: _('A oscuras', 'In the dark'), enlace: RM + 'p5_laser_mapping.html',
+    texto: [_('Aquí no hay plano. El robot va dibujando la casa con el láser y elige él solo adónde ir: siempre a lo más cercano que aún no conoce.', 'There is no floor plan here. The robot draws the house with its laser and picks where to go by itself: always the nearest place it does not know yet.'), _('Cada celda guarda una probabilidad. Gris es «ni idea», blanco es libre y negro es pared.', 'Every cell stores a probability. Grey means “no idea”, white is free and black is wall.')],
+    dice: '', datos: { go: _('Conoce el {p} % de la casa', 'It knows {p}% of the house'), done: _('Mapa terminado', 'Map finished') },
+    controles: `<label class="check"><input type="checkbox" name="real"> ${_('Ver las paredes reales', 'Show the real walls')}</label>` + otra })}`,
+  };
+}
+
+export function scara({ _, i, pre, videos }) {
+  const casillas = Array.from({ length: 9 }, (x, n) => `<button type="button" data-cell="${n}">${_('Fila', 'Row')} ${((n / 3) | 0) + 1}, ${_('columna', 'column')} ${(n % 3) + 1}</button>`).join('');
+  return {
+    title: _('Juega al tres en raya contra un SCARA | Andrés Rosal', 'Play noughts and crosses against a SCARA | Andrés Rosal'),
+    desc: _('Tres en raya contra un brazo SCARA en 3D, inspirado en el proyecto de Robotech en el que participa Andrés Rosal.', 'Noughts and crosses against a 3D SCARA arm, inspired by the Robotech project Andrés Rosal takes part in.'),
+    tone: 'in floor',
+    body: `
+<section class="open floor scara">
+  <div class="wrap">${volver(_, pre)}
+    <h1>${_('Te toca: gánale a un SCARA', 'Your move: beat a SCARA')}</h1>
+    <p class="lead">${_('En Robotech tenemos un SCARA de verdad que juega al tres en raya, y yo participo en el proyecto. Este es su primo de mentira: elige una casilla y él coloca la suya.', 'At Robotech we have a real SCARA that plays noughts and crosses, and I take part in the project. This is its make-believe cousin: pick a square and it places its own piece.')}</p>
+  </div>
+  <div class="scara-game" id="scara" data-load="scara.js">
+    ${json({ you: _('Te toca', 'Your move'), think: _('Está pensando', 'It is thinking'), move: _('Coloca su ficha', 'It is placing its piece'), win: _('Le has ganado', 'You beat it'), lose: _('Te ha ganado', 'It beat you'), draw: _('Empate', 'Draw'), clear: _('Recogiendo el tablero', 'Clearing the board') })}
+    <canvas role="img" aria-label="${_('Brazo SCARA en 3D frente a un tablero de tres en raya', '3D SCARA arm in front of a noughts and crosses board')}"></canvas>
+    <div class="cells" role="group" aria-label="${_('Casillas', 'Squares')}">${casillas}</div>
+    <div class="wrap score"><p class="says" data-say role="status"></p><p>${_('Tú', 'You')} <b data-you>0</b></p><p>SCARA <b data-bot>0</b></p><button type="button" class="tap" data-again>${_('Otra partida', 'New game')}</button></div>
+  </div>
+</section>
+${videoteca(videos.scara, i, _('Vídeos', 'Videos'))}
+<section class="wrap block duo alto">
+  <div>
+    <h2>${_('Por qué un SCARA', 'Why a SCARA')}</h2>
+    <p>${_('Dos eslabones que giran en horizontal y un eje que sube y baja. Es rígido hacia abajo y rápido de lado, justo lo que hace falta para coger algo y dejarlo en otro sitio.', 'Two links that turn horizontally and an axis that goes up and down. It is stiff downwards and quick sideways, just what you need to pick something up and put it somewhere else.')}</p>
+    <p>${_('Para llegar a una casilla solo hay que resolver un triángulo: con los dos eslabones y la distancia salen los dos ángulos.', 'Reaching a square only takes solving a triangle: the two links and the distance give you both angles.')}</p>
+  </div>
+  <div>
+    <h2>${_('El de verdad', 'The real one')}</h2>
+    <p>${_('Lo desarrolla el equipo de Robotech con Arduino y Python: una cámara ve el tablero y el ordenador decide la jugada.', 'The Robotech team develops it with Arduino and Python: a camera sees the board and the computer picks the move.')}</p>
+    <p><a href="https://github.com/RoboTech-URJC/Robot-Scara">${_('Ver el repositorio', 'See the repository')}</a></p>
   </div>
 </section>`,
   };

@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0t1688">
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0t1688"></script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
 </head>
 <body class="home">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -27,8 +27,9 @@
   <a class="who" href="/">Andrés Rosal</a>
   <nav aria-label="Principal">
     <a href="/#proyectos">Proyectos</a>
-    <a href="/#habilidades">Habilidades</a>
-    <a href="/#quien">Quién soy</a>
+    <a href="/laboratorio/">Laboratorio</a>
+    <a href="/#habilidades" class="opt">Habilidades</a>
+    <a href="/#quien" class="opt">Quién soy</a>
     <a href="/#contacto">Contacto</a>
   </nav>
   <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
@@ -44,7 +45,8 @@
     <p class="when">Busco prácticas de febrero a julio de 2027.</p>
     <p class="cta"><a class="btn" href="mailto:a.rosal.2023@alumnos.urjc.es">Escríbeme</a> <a class="btn line" href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV</a></p>
   </div>
-  <button type="button" id="arm-pick" class="pick">Haz que mueva un bloque</button>
+  <p class="hint">Coge un bloque, suéltalo donde quieras y el brazo irá a por él</p>
+  <button type="button" id="arm-pick" class="pick">Que lo haga solo</button>
 </section>
 
 <section class="fit wrap">
@@ -59,29 +61,24 @@
 </section>
 
 <div id="proyectos">
-<section class="feature floor">
-  <div class="wrap head">
-    <h2>Calleja sube escalones con dos patas</h2>
-    <div><p>Un robot sin ruedas, hecho desde cero entre cuatro para Mecatrónica. Gatea, apoya la cara contra el escalón y se empuja hacia arriba. Ha subido un escalón real de 178 mm.</p>
-    <a class="go" href="/calleja/">Ver cómo está hecho</a></div>
-  </div>
-  
-<div class="viewer" data-viewer data-load="calleja-3d.js">
-  <canvas id="calleja3d" role="img" aria-label="Modelo 3D de Calleja: una cabeza amarilla con dos patas. Se puede girar arrastrando."></canvas>
-  <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
-  <div class="modes">
-    <div class="seg" role="group" aria-label="Qué mostrar">
-      <button type="button" data-mode="climb" aria-pressed="true">Subir</button>
-      <button type="button" data-mode="crawl" aria-pressed="false">Gatear</button>
-      <button type="button" data-mode="fold" aria-pressed="false">Plegarse</button>
-      <button type="button" data-mode="mine" aria-pressed="false">Mi pieza</button>
+<section class="story floor" data-story data-load="calleja-3d.js">
+  <div class="pin">
+    <canvas id="calleja3d" role="img" aria-label="Calleja sube un escalón en 3D según te desplazas por la página"></canvas>
+    <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+    <div class="wrap">
+      <h2>Calleja sube escalones con dos patas</h2>
+      <p>Un robot sin ruedas, hecho desde cero entre cuatro para Mecatrónica. Diseñé su cabeza, su esquema eléctrico y ayudé a calibrarlo.</p>
+      <a class="go" href="/calleja/">Ver cómo está hecho</a>
+      <div class="lines">
+        <p data-step="0" class="on">Se acerca y se cuadra contra la pared</p>
+        <p data-step="1">Empuja: el escalón mide 178 mm; su cabeza, 54</p>
+        <p data-step="2">Apoya la cabeza arriba y sigue empujando desde abajo</p>
+        <p data-step="3">Recoge una pata, y luego la otra</p>
+        <p data-step="4">Y sigue andando</p>
+      </div>
+      <div class="bar" aria-hidden="true"><i></i></div>
     </div>
-    <p data-note="mine" hidden>En amarillo, la cabeza: la diseñé yo en FreeCAD. Dentro va toda la electrónica.</p>
-    <p data-note="climb">Un escalón de 178 mm, con los movimientos que calibramos en el robot real. A seis veces su velocidad.</p>
-    <p data-note="crawl" hidden>La cabeza se apoya en el suelo y las dos patas empujan a la vez.</p>
-    <p data-note="fold" hidden>Plegado mide 242 × 214 × 125 mm y cabe en el cubo de 25 cm que pedía la asignatura.</p>
   </div>
-</div>
 </section>
 
 <section class="feature blue">
@@ -127,13 +124,27 @@
 </section>
 </div>
 
+<section class="labband">
+  <div class="wrap">
+    <h2>Entra al laboratorio y rómpelo todo</h2>
+    <p class="lead">Mis prácticas de robótica, funcionando en tu navegador. Sin instalar nada.</p>
+    <ul>
+      <li><a href="/laboratorio/#particulas"><b>Secuestra al robot</b> y mira cómo averigua dónde está</a></li>
+      <li><a href="/laboratorio/#planificar"><b>Ponle paredes</b> y buscará otro camino</a></li>
+      <li><a href="/laboratorio/#linea"><b>Dibuja un circuito</b> y lo recorrerá</a></li>
+      <li><a href="/laboratorio/#mapear"><b>Déjalo a oscuras</b> y se hará su propio mapa</a></li>
+      <li><a href="/scara/"><b>Juega contra un brazo</b> al tres en raya</a></li>
+    </ul>
+  </div>
+</section>
+
 
 <section class="more" id="mas">
   <div class="wrap">
     <h2>Más robots</h2>
     <div class="filters" role="group" aria-label="Filtrar proyectos"><button type="button" data-filter="" aria-pressed="true">Todos</button><button type="button" data-filter="nav" aria-pressed="false">Navegación y mapas</button><button type="button" data-filter="plan" aria-pressed="false">Planificación</button><button type="button" data-filter="vision" aria-pressed="false">Visión</button><button type="button" data-filter="ia" aria-pressed="false">IA</button><button type="button" data-filter="brazos" aria-pressed="false">Brazos robóticos</button><button type="button" data-filter="elec" aria-pressed="false">Electrónica</button></div>
     <p class="sr" role="status" data-text="{n} proyectos"></p>
-    <ul class="grid"><li data-tags="brazos ia"><div class="pic"><img src="/assets/img/proyectos/so.webp" alt="Simulación de dos brazos robóticos amarillos delante de un cuadro" loading="lazy"></div><h3>Dos brazos que explican un cuadro</h3><p>Dos SO-101 que hacen de guía con gestos. En equipo, en el hackathon de Leukerbad (Suiza); yo me encargué de entrenar los brazos. Segundo puesto en nuestro track.</p></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/siguelineas.svg" alt="Dibujo de un robot pequeño siguiendo una línea negra" loading="lazy"></div><h3>El siguelíneas más rápido de la clase</h3><p>Arduino para los motores y ESP32 para avisar por WiFi y MQTT. Lo hicimos en pareja y ganamos la competición de Sistemas Empotrados.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/alm.webp" alt="Mapa del almacén con el árbol de rutas exploradas en azul" loading="lazy"></div><h3>Un robot de almacén que mueve estanterías</h3><p>Planifica con OMPL en tres versiones cada vez más realistas: como un punto, con su huella real y como un vehículo que gira como un coche.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Leer cómo lo hice<span class="sr">: Un robot de almacén que mueve estanterías</span></a></li><li data-tags="ia vision"><div class="pic"><img src="/assets/img/proyectos/cond.webp" alt="Coche de Fórmula 1 simulado siguiendo una línea roja" loading="lazy"></div><h3>Un F1 que conduce una red neuronal</h3><p>Una red tipo PilotNet mira la cámara y decide velocidad y giro. Da la vuelta completa sin filtro de color ni PID.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p6_conduccion.html">Leer cómo lo hice<span class="sr">: Un F1 que conduce una red neuronal</span></a></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/mc.webp" alt="Plano de una casa con partículas azules agrupadas alrededor del robot" loading="lazy"></div><h3>Saber dónde estás con 6000 suposiciones</h3><p>Localización Monte Carlo: un filtro de partículas descarta las posiciones que no cuadran con lo que ve el láser hasta dar con el robot.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Leer cómo lo hice<span class="sr">: Saber dónde estás con 6000 suposiciones</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/park.webp" alt="Coche amarillo maniobrando para aparcar entre dos coches blancos, visto desde arriba" loading="lazy"></div><h3>Un coche que aparca solo</h3><p>Busca hueco con un LiDAR 3D, maniobra marcha atrás y se centra entre los dos coches.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p3_autoparking.html">Leer cómo lo hice<span class="sr">: Un coche que aparca solo</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/rover.webp" alt="Rover simulado con un brazo sosteniendo un cubo azul sobre uno rojo" loading="lazy"></div><h3>Un rover que apila cubos</h3><p>Rover con brazo en Gazebo: la base se teleopera y el brazo se mueve con MoveIt.</p><a href="https://github.com/AndresRosal/MS_practica3">Ver el código<span class="sr">: Un rover que apila cubos</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/map.webp" alt="A la izquierda la nave real; a la derecha, el mapa que construye el robot" loading="lazy"></div><h3>Dibujar el mapa de una nave desconocida</h3><p>El robot explora por su cuenta y construye con el láser un mapa de ocupación probabilístico (Bayes en log-odds).</p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Leer cómo lo hice<span class="sr">: Dibujar el mapa de una nave desconocida</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/cafe.webp" alt="Montaje en protoboard con pantalla LCD azul, sensores y LED encendidos" loading="lazy"></div><h3>Una máquina de café con Arduino</h3><p>Sensores, pantalla y menú de administrador con una máquina de estados, interrupciones y watchdog. Sin un solo delay().</p><a href="https://github.com/AndresRosal/SE_p3">Ver el código<span class="sr">: Una máquina de café con Arduino</span></a></li><li data-tags="vision nav"><div class="pic"><img src="/assets/img/proyectos/dron.webp" alt="Dron simulado sobre el mar junto a una persona en el agua" loading="lazy"></div><h3>Un dron que busca náufragos</h3><p>Barre el mar en espiral, reconoce caras con OpenCV y vuelve al barco a recargar cuando le queda poca batería.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p2_rescate.html">Leer cómo lo hice<span class="sr">: Un dron que busca náufragos</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/scara.webp" alt="Modelo 3D de un brazo SCARA rojo y negro" loading="lazy"></div><h3>Un SCARA que juega al tres en raya</h3><p>Proyecto de Robotech, la asociación de robótica de la URJC, en el que participo.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/asp.webp" alt="Plano de la casa con las zonas limpias en blanco y en verde" loading="lazy"></div><h3>Una aspiradora que no se deja rincones</h3><p>Divide la casa en casillas, la barre en zigzag y calcula con BFS cómo volver a lo que dejó pendiente.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p1_aspiradora.html">Leer cómo lo hice<span class="sr">: Una aspiradora que no se deja rincones</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/plc.webp" alt="Cinta transportadora simulada con piezas azules y verdes" loading="lazy"></div><h3>Una estación que clasifica piezas</h3><p>Automatización con un PLC Siemens S7-1200 y Factory I/O, diseñada con GRAFCET. En grupo.</p></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/obs.webp" alt="Lecturas del láser con flechas de atracción y repulsión" loading="lazy"></div><h3>Esquivar empujando y tirando</h3><p>Campos de potencial: el objetivo atrae al coche y los obstáculos lo repelen.</p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Leer cómo lo hice<span class="sr">: Esquivar empujando y tirando</span></a></li><li data-tags="vision"><div class="pic"><img src="/assets/img/proyectos/f1.webp" alt="Circuito de Montmeló simulado visto desde arriba" loading="lazy"></div><h3>El mismo F1, a la manera clásica</h3><p>Visión con OpenCV y dos PID, uno para el giro y otro para la velocidad.</p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Leer cómo lo hice<span class="sr">: El mismo F1, a la manera clásica</span></a></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/nav.webp" alt="Mapa de calles y, al lado, su mapa de costes" loading="lazy"></div><h3>Llegar a cualquier punto de una ciudad</h3><p>Se marca el destino con un clic, un wavefront calcula el coste de cada calle y el coche baja por él.</p><a href="https://andresrosal.github.io/RoboticaMovil/p4_global_nav.html">Leer cómo lo hice<span class="sr">: Llegar a cualquier punto de una ciudad</span></a></li></ul>
+    <ul class="grid"><li data-tags="brazos ia"><div class="pic"><img src="/assets/img/proyectos/so.webp" alt="Simulación de dos brazos robóticos amarillos delante de un cuadro" loading="lazy"></div><h3>Dos brazos que explican un cuadro</h3><p>Dos SO-101 que hacen de guía con gestos. En equipo, en el hackathon de Leukerbad (Suiza); yo me encargué de entrenar los brazos. Segundo puesto en nuestro track.</p></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/siguelineas.svg" alt="Dibujo de un robot pequeño siguiendo una línea negra" loading="lazy"></div><h3>El siguelíneas más rápido de la clase</h3><p>Arduino para los motores y ESP32 para avisar por WiFi y MQTT. Lo hicimos en pareja y ganamos la competición de Sistemas Empotrados.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/alm.webp" alt="Mapa del almacén con el árbol de rutas exploradas en azul" loading="lazy"></div><h3>Un robot de almacén que mueve estanterías</h3><p>Planifica con OMPL en tres versiones cada vez más realistas: como un punto, con su huella real y como un vehículo que gira como un coche.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Leer cómo lo hice<span class="sr">: Un robot de almacén que mueve estanterías</span></a></li><li data-tags="ia vision"><div class="pic"><img src="/assets/img/proyectos/cond.webp" alt="Coche de Fórmula 1 simulado siguiendo una línea roja" loading="lazy"></div><h3>Un F1 que conduce una red neuronal</h3><p>Una red tipo PilotNet mira la cámara y decide velocidad y giro. Da la vuelta completa sin filtro de color ni PID.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p6_conduccion.html">Leer cómo lo hice<span class="sr">: Un F1 que conduce una red neuronal</span></a></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/mc.webp" alt="Plano de una casa con partículas azules agrupadas alrededor del robot" loading="lazy"></div><h3>Saber dónde estás con 6000 suposiciones</h3><p>Localización Monte Carlo: un filtro de partículas descarta las posiciones que no cuadran con lo que ve el láser hasta dar con el robot.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Leer cómo lo hice<span class="sr">: Saber dónde estás con 6000 suposiciones</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/park.webp" alt="Coche amarillo maniobrando para aparcar entre dos coches blancos, visto desde arriba" loading="lazy"></div><h3>Un coche que aparca solo</h3><p>Busca hueco con un LiDAR 3D, maniobra marcha atrás y se centra entre los dos coches.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p3_autoparking.html">Leer cómo lo hice<span class="sr">: Un coche que aparca solo</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/rover.webp" alt="Rover simulado con un brazo sosteniendo un cubo azul sobre uno rojo" loading="lazy"></div><h3>Un rover que apila cubos</h3><p>Rover con brazo en Gazebo: la base se teleopera y el brazo se mueve con MoveIt.</p><a href="https://github.com/AndresRosal/MS_practica3">Ver el código<span class="sr">: Un rover que apila cubos</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/map.webp" alt="A la izquierda la nave real; a la derecha, el mapa que construye el robot" loading="lazy"></div><h3>Dibujar el mapa de una nave desconocida</h3><p>El robot explora por su cuenta y construye con el láser un mapa de ocupación probabilístico (Bayes en log-odds).</p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Leer cómo lo hice<span class="sr">: Dibujar el mapa de una nave desconocida</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/cafe.webp" alt="Montaje en protoboard con pantalla LCD azul, sensores y LED encendidos" loading="lazy"></div><h3>Una máquina de café con Arduino</h3><p>Sensores, pantalla y menú de administrador con una máquina de estados, interrupciones y watchdog. Sin un solo delay().</p><a href="https://github.com/AndresRosal/SE_p3">Ver el código<span class="sr">: Una máquina de café con Arduino</span></a></li><li data-tags="vision nav"><div class="pic"><img src="/assets/img/proyectos/dron.webp" alt="Dron simulado sobre el mar junto a una persona en el agua" loading="lazy"></div><h3>Un dron que busca náufragos</h3><p>Barre el mar en espiral, reconoce caras con OpenCV y vuelve al barco a recargar cuando le queda poca batería.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p2_rescate.html">Leer cómo lo hice<span class="sr">: Un dron que busca náufragos</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/scara.webp" alt="Modelo 3D de un brazo SCARA rojo y negro" loading="lazy"></div><h3>Un SCARA que juega al tres en raya</h3><p>Proyecto de Robotech, la asociación de robótica de la URJC, en el que participo.</p><a href="/scara/">Jugar contra él<span class="sr">: Un SCARA que juega al tres en raya</span></a></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/asp.webp" alt="Plano de la casa con las zonas limpias en blanco y en verde" loading="lazy"></div><h3>Una aspiradora que no se deja rincones</h3><p>Divide la casa en casillas, la barre en zigzag y calcula con BFS cómo volver a lo que dejó pendiente.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p1_aspiradora.html">Leer cómo lo hice<span class="sr">: Una aspiradora que no se deja rincones</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/plc.webp" alt="Cinta transportadora simulada con piezas azules y verdes" loading="lazy"></div><h3>Una estación que clasifica piezas</h3><p>Automatización con un PLC Siemens S7-1200 y Factory I/O, diseñada con GRAFCET. En grupo.</p></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/obs.webp" alt="Lecturas del láser con flechas de atracción y repulsión" loading="lazy"></div><h3>Esquivar empujando y tirando</h3><p>Campos de potencial: el objetivo atrae al coche y los obstáculos lo repelen.</p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Leer cómo lo hice<span class="sr">: Esquivar empujando y tirando</span></a></li><li data-tags="vision"><div class="pic"><img src="/assets/img/proyectos/f1.webp" alt="Circuito de Montmeló simulado visto desde arriba" loading="lazy"></div><h3>El mismo F1, a la manera clásica</h3><p>Visión con OpenCV y dos PID, uno para el giro y otro para la velocidad.</p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Leer cómo lo hice<span class="sr">: El mismo F1, a la manera clásica</span></a></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/nav.webp" alt="Mapa de calles y, al lado, su mapa de costes" loading="lazy"></div><h3>Llegar a cualquier punto de una ciudad</h3><p>Se marca el destino con un clic, un wavefront calcula el coste de cada calle y el coche baja por él.</p><a href="https://andresrosal.github.io/RoboticaMovil/p4_global_nav.html">Leer cómo lo hice<span class="sr">: Llegar a cualquier punto de una ciudad</span></a></li></ul>
     <p class="also">También he hecho, en equipo, <a href="https://github.com/JustoDario/ASR-DeliverPackage">un Kobuki que reparte paquetes y atiende por voz</a> (ROS 2 y behavior trees) y GuideMeNow, una web y app para que los guías turísticos hablen en tiempo real con su grupo.</p>
   </div>
 </section>

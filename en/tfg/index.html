@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0t1688">
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0t1688"></script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
 </head>
 <body class="in blue">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -27,8 +27,9 @@
   <a class="who" href="/en/">Andrés Rosal</a>
   <nav aria-label="Main">
     <a href="/en/#proyectos">Projects</a>
-    <a href="/en/#habilidades">Skills</a>
-    <a href="/en/#quien">About</a>
+    <a href="/en/laboratorio/">Lab</a>
+    <a href="/en/#habilidades" class="opt">Skills</a>
+    <a href="/en/#quien" class="opt">About</a>
     <a href="/en/#contacto">Contact</a>
   </nav>
   <a class="lang" href="/tfg/" hreflang="es" lang="es">Español</a>
@@ -63,6 +64,28 @@
     <li><h3>The spot</h3><p>I step back along the ray to the first place where the robot fits with some margin.</p></li>
     <li><h3>The trip</h3><p>EasyNav drives the Kobuki there, facing the object.</p></li>
   </ol>
+</section>
+
+<section class="tryit">
+  <div class="wrap">
+    <div class="duo alto">
+      <h2>You drive: this is the actual map</h2>
+      <p>The map and the maths of my first tests, with no simulator in between. Ask for an object, or drag the robot and turn it by the white circle. It does not fit where it is pink.</p>
+    </div>
+    <div class="bench" id="tfg-mapa" data-load="tfg-mapa.js">
+      <script type="application/json">{"things":{"trash":"trash can","fridge":"refrigerator","sofa":"sofa","table":"table"},"hello":"Where do you send it?","aim":"The ray looks for the first obstacle","going":"On its way","arrived":"It got there, and faces the object","unseen":"It cannot see it from here ({o}), so it stays put","far":"The ray hits nothing within 3 metres: it goes that far","nohit":"It stops at 3 metres: it cannot keep searching yet","there":"It is already next to it","noway":"It finds no way through"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="House map with the robot, the ray and the destination"></canvas>
+      <div class="knobs">
+        <button type="button" class="tap" data-ask="trash">Go to the trash can</button><button type="button" class="tap" data-ask="fridge">Go to the refrigerator</button><button type="button" class="tap" data-ask="sofa">Go to the sofa</button><button type="button" class="tap" data-ask="table">Go to the table</button>
+      </div>
+      <div class="knobs">
+        <label class="knob">Point in the image<input type="range" name="col" min="0" max="640" step="1" value="320"></label>
+        <button type="button" class="tap" data-send>Send it there</button><button type="button" class="tap" data-reset>Back to start</button>
+      </div>
+      <dl class="nums"><div><dt>Column</dt><dd data-num="col"></dd></div><div><dt>Angle</dt><dd data-num="ang"></dd></div><div><dt>Distance</dt><dd data-num="dist"></dd></div></dl>
+    </div>
+  </div>
 </section>
 
 

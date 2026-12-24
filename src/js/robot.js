@@ -82,6 +82,13 @@ export function studio(canvas, { fov = 28, shadow = 0.28, exposure = 1.0 } = {})
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
+  // Si el equipo no llega a dibujar con fluidez, baja la resolución antes que la suavidad
+  let slow = 0, ratio = renderer.getPixelRatio();
+  const tune = (dt) => {
+    slow = Math.max(0, slow + (dt > 0.026 ? 1 : -0.6));
+    if (slow > 45 && ratio > 0.8) { ratio = Math.max(0.75, ratio * 0.78); renderer.setPixelRatio(ratio); resize(); slow = 0; }
+  };
+  canvas.tune = tune;
   return { renderer, scene, camera, key, floor, resize };
 }
 
@@ -92,6 +99,7 @@ export function loop(canvas, frame) {
     id = requestAnimationFrame(tick);
     const dt = Math.max(0, Math.min((t - last) / 1000, 0.05));
     last = t;
+    canvas.tune?.(dt);
     frame(dt, t / 1000);
   };
   const start = () => { if (!on) { on = true; last = performance.now(); id = requestAnimationFrame(tick); } };

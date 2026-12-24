@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0t1688">
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0t1688"></script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
 </head>
 <body class="in floor">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -27,8 +27,9 @@
   <a class="who" href="/en/">Andrés Rosal</a>
   <nav aria-label="Main">
     <a href="/en/#proyectos">Projects</a>
-    <a href="/en/#habilidades">Skills</a>
-    <a href="/en/#quien">About</a>
+    <a href="/en/laboratorio/">Lab</a>
+    <a href="/en/#habilidades" class="opt">Skills</a>
+    <a href="/en/#quien" class="opt">About</a>
     <a href="/en/#contacto">Contact</a>
   </nav>
   <a class="lang" href="/calleja/" hreflang="es" lang="es">Español</a>
@@ -43,14 +44,17 @@
   
 <div class="viewer" data-viewer data-load="calleja-3d.js">
   <canvas id="calleja3d" role="img" aria-label="3D model of Calleja: a yellow head with two legs. Drag to rotate."></canvas>
+  <div class="tags" aria-hidden="true"><svg></svg><span data-tag="head_link">Head<i>: battery and electronics</i></span><span data-tag="camera_link">Camera</span><span data-tag="ultrasonic_link">Ultrasonic<i> sensor</i></span><span data-tag="left_caster_link">Caster</span><span data-tag="left_hip_servo_link">Hip<i> servo</i></span><span data-tag="right_femur_link">Femur</span><span data-tag="right_tibia_link">Tibia<i> and rubber sock</i></span></div>
   <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
   <div class="modes">
     <div class="seg" role="group" aria-label="What to show">
       <button type="button" data-mode="climb" aria-pressed="true">Climb</button>
       <button type="button" data-mode="crawl" aria-pressed="false">Crawl</button>
       <button type="button" data-mode="fold" aria-pressed="false">Fold</button>
+      <button type="button" data-mode="parts" aria-pressed="false">Parts</button>
       <button type="button" data-mode="mine" aria-pressed="false">My part</button>
     </div>
+    <p data-note="parts" hidden>Six servos, two sensors and two casters. Everything else goes inside the head.</p>
     <p data-note="mine" hidden>In yellow, the head: I designed it in FreeCAD. All the electronics go inside.</p>
     <p data-note="climb">A 178 mm step, using the movements we calibrated on the real robot. At six times its speed.</p>
     <p data-note="crawl" hidden>The head rests on the floor and both legs push at once.</p>

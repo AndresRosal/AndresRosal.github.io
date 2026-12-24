@@ -2,12 +2,12 @@
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
-import { inicio, calleja, tfg, futbolin, noEncontrada } from './src/contenido/paginas.mjs';
+import { inicio, calleja, tfg, futbolin, laboratorio, scara, noEncontrada } from './src/contenido/paginas.mjs';
 
 const SITE = 'https://andresrosal.github.io';
 fs.rmSync('assets/js', { recursive: true, force: true });
 await build({
-  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin'].map((n) => `src/js/${n}.js`),
+  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin', 'tfg-mapa', 'scara', 'lab/particulas', 'lab/planificar', 'lab/linea', 'lab/potencial', 'lab/mapear'].map((n) => `src/js/${n}.js`), outbase: 'src/js',
   bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', outdir: 'assets/js', chunkNames: 'c-[hash]', logLevel: 'warning',
 });
 await build({ entryPoints: ['src/estilo.css'], bundle: true, minify: true, outfile: 'assets/estilo.css', external: ['*.woff2'], logLevel: 'warning' });
@@ -40,7 +40,7 @@ for (const dir of fs.readdirSync('videos', { withFileTypes: true }).filter((d) =
   });
 }
 
-const paginas = [['', inicio], ['calleja/', calleja], ['tfg/', tfg], ['futbolin/', futbolin]];
+const paginas = [['', inicio], ['calleja/', calleja], ['tfg/', tfg], ['futbolin/', futbolin], ['laboratorio/', laboratorio], ['scara/', scara]];
 const urls = [];
 for (const [i, lang] of ['es', 'en'].entries()) {
   const pre = i ? '/en/' : '/';
@@ -91,8 +91,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
   <a class="who" href="${home}">Andrés Rosal</a>
   <nav aria-label="${_('Principal', 'Main')}">
     <a href="${home}#proyectos">${_('Proyectos', 'Projects')}</a>
-    <a href="${home}#habilidades">${_('Habilidades', 'Skills')}</a>
-    <a href="${home}#quien">${_('Quién soy', 'About')}</a>
+    <a href="${pre}laboratorio/">${_('Laboratorio', 'Lab')}</a>
+    <a href="${home}#habilidades" class="opt">${_('Habilidades', 'Skills')}</a>
+    <a href="${home}#quien" class="opt">${_('Quién soy', 'About')}</a>
     <a href="${home}#contacto">${_('Contacto', 'Contact')}</a>
   </nav>
   <a class="lang" href="${other}${slug}" hreflang="${lang === 'es' ? 'en' : 'es'}" lang="${lang === 'es' ? 'en' : 'es'}">${lang === 'es' ? 'English' : 'Español'}</a>

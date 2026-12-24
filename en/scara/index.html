@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play noughts and crosses against a SCARA | Andrés Rosal</title>
+<meta name="description" content="Noughts and crosses against a 3D SCARA arm, inspired by the Robotech project Andrés Rosal takes part in.">
+<link rel="canonical" href="https://andresrosal.github.io/en/scara/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/scara/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/scara/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play noughts and crosses against a SCARA | Andrés Rosal">
+<meta property="og:description" content="Noughts and crosses against a 3D SCARA arm, inspired by the Robotech project Andrés Rosal takes part in.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
+</head>
+<body class="in floor">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/laboratorio/">Lab</a>
+    <a href="/en/#habilidades" class="opt">Skills</a>
+    <a href="/en/#quien" class="opt">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/scara/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="open floor scara">
+  <div class="wrap"><a class="back" href="/en/#proyectos">Back to projects</a>
+    <h1>Your move: beat a SCARA</h1>
+    <p class="lead">At Robotech we have a real SCARA that plays noughts and crosses, and I take part in the project. This is its make-believe cousin: pick a square and it places its own piece.</p>
+  </div>
+  <div class="scara-game" id="scara" data-load="scara.js">
+    <script type="application/json">{"you":"Your move","think":"It is thinking","move":"It is placing its piece","win":"You beat it","lose":"It beat you","draw":"Draw","clear":"Clearing the board"}</script>
+    <canvas role="img" aria-label="3D SCARA arm in front of a noughts and crosses board"></canvas>
+    <div class="cells" role="group" aria-label="Squares"><button type="button" data-cell="0">Row 1, column 1</button><button type="button" data-cell="1">Row 1, column 2</button><button type="button" data-cell="2">Row 1, column 3</button><button type="button" data-cell="3">Row 2, column 1</button><button type="button" data-cell="4">Row 2, column 2</button><button type="button" data-cell="5">Row 2, column 3</button><button type="button" data-cell="6">Row 3, column 1</button><button type="button" data-cell="7">Row 3, column 2</button><button type="button" data-cell="8">Row 3, column 3</button></div>
+    <div class="wrap score"><p class="says" data-say role="status"></p><p>You <b data-you>0</b></p><p>SCARA <b data-bot>0</b></p><button type="button" class="tap" data-again>New game</button></div>
+  </div>
+</section>
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>Why a SCARA</h2>
+    <p>Two links that turn horizontally and an axis that goes up and down. It is stiff downwards and quick sideways, just what you need to pick something up and put it somewhere else.</p>
+    <p>Reaching a square only takes solving a triangle: the two links and the distance give you both angles.</p>
+  </div>
+  <div>
+    <h2>The real one</h2>
+    <p>The Robotech team develops it with Arduino and Python: a camera sees the board and the computer picks the move.</p>
+    <p><a href="https://github.com/RoboTech-URJC/Robot-Scara">See the repository</a></p>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

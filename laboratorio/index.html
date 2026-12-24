@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio: algoritmos de robótica que se tocan | Andrés Rosal</title>
+<meta name="description" content="Localización Monte Carlo, planificación, siguelíneas con PID, campos de potencial y mapeado, funcionando en el navegador.">
+<link rel="canonical" href="https://andresrosal.github.io/laboratorio/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/laboratorio/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/laboratorio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laboratorio: algoritmos de robótica que se tocan | Andrés Rosal">
+<meta property="og:description" content="Localización Monte Carlo, planificación, siguelíneas con PID, campos de potencial y mapeado, funcionando en el navegador.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
+</head>
+<body class="in lab">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="who" href="/">Andrés Rosal</a>
+  <nav aria-label="Principal">
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/laboratorio/">Laboratorio</a>
+    <a href="/#habilidades" class="opt">Habilidades</a>
+    <a href="/#quien" class="opt">Quién soy</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+  <a class="lang" href="/en/laboratorio/" hreflang="en" lang="en">English</a>
+</header>
+<main id="contenido">
+
+<section class="open lab">
+  <div class="wrap"><a class="back" href="/#proyectos">Volver a los proyectos</a>
+    <h1>Tócalo, a ver si lo rompes</h1>
+    <p class="lead">Cinco algoritmos de mis prácticas, reescritos para esta web. No son vídeos: se calculan en tu navegador mientras miras, así que puedes llevarles la contraria.</p>
+    <ul class="jump">
+      <li><a href="#particulas">Secuestra al robot</a></li>
+      <li><a href="#planificar">Ponle paredes</a></li>
+      <li><a href="#linea">Dibújale un circuito</a></li>
+      <li><a href="#potencial">Tiéndele una trampa</a></li>
+      <li><a href="#mapear">Déjalo a oscuras</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="station" id="particulas">
+  <div class="wrap">
+    <div class="about-it"><h2>¿Dónde estoy?</h2><p>El robot tiene el plano de la casa, pero no sabe en qué punto está. Cada raya azul es una suposición. Al moverse, las que no cuadran con lo que ve su láser desaparecen.</p><p>Arrástralo o secuéstralo: tendrá que volver a encontrarse. Se llama localización Monte Carlo.</p><p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Leer la práctica original</a></p></div>
+    <div class="bench" id="lab-particulas" data-load="lab/particulas.js">
+      <script type="application/json">{"lost":"No tiene ni idea de dónde está","near":"Va descartando sitios","found":"Ya sabe dónde está"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="¿Dónde estoy?"></canvas>
+      <div class="knobs"><button type="button" class="tap" data-kidnap>Secuestrar al robot</button><button type="button" class="tap" data-reset>Empezar de nuevo</button><label class="knob">Suposiciones<input type="range" name="n" min="100" max="3000" step="100" value="1400"><output>1400</output></label></div>
+    </div>
+  </div>
+</section>
+
+<section class="station flip" id="planificar">
+  <div class="wrap">
+    <div class="about-it"><h2>¿Por dónde voy?</h2><p>Dibuja paredes, bórralas y mueve el robot o la meta. La ruta se recalcula al momento.</p><p>El frente de onda reparte desde la meta lo que cuesta llegar a cada celda: del amarillo, cerca, al azul, lejos. El árbol aleatorio prueba ramas a ciegas hasta que una llega.</p><p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Leer la práctica original</a></p></div>
+    <div class="bench" id="lab-planificar" data-load="lab/planificar.js">
+      <script type="application/json">{"wave":"Ruta de {l} celdas en {t} ms","rrt":"Ruta de {l} celdas con {n} ramas","none":"No hay camino: déjale un hueco"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="¿Por dónde voy?"></canvas>
+      <div class="knobs"><div class="seg" role="group" aria-label="Algoritmo"><button type="button" data-plan="wave" aria-pressed="true">Frente de onda</button><button type="button" data-plan="rrt" aria-pressed="false">Árbol aleatorio</button></div><button type="button" class="tap" data-reset>Empezar de nuevo</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="linea">
+  <div class="wrap">
+    <div class="about-it"><h2>Sigue la línea</h2><p>Dibuja un circuito de un trazo y suelta: el robot lo recorre con cinco sensores y un PID.</p><p>Sube la velocidad y verás para qué sirve la parte derivativa: sin ella zigzaguea y se sale. Con un robot así, de verdad, ganamos la competición de Sistemas Empotrados.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Leer la práctica original</a></p></div>
+    <div class="bench" id="lab-linea" data-load="lab/linea.js">
+      <script type="application/json">{"go":"Rodando","draw":"Cierra el circuito y suelta","short":"Dibuja un circuito más largo","off":"Se ha salido","lap":"Vuelta en {t} s. Mejor: {b} s"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Sigue la línea"></canvas>
+      <div class="knobs"><label class="knob">Proporcional<input type="range" name="kp" min="0" max="4" step="0.1" value="1.6"><output>1.6</output></label><label class="knob">Derivativa<input type="range" name="kd" min="0" max="0.2" step="0.01" value="0.07"><output>0.07</output></label><label class="knob">Velocidad<input type="range" name="v" min="10" max="90" step="2" value="34"><output>34</output></label><button type="button" class="tap" data-reset>Empezar de nuevo</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station flip" id="potencial">
+  <div class="wrap">
+    <div class="about-it"><h2>Empujar y tirar</h2><p>La meta tira del coche (verde), los obstáculos lo empujan (rojo) y él va hacia la suma (azul). Arrastra los obstáculos mientras circula.</p><p>Es rápido y no necesita mapa, pero tiene un punto débil: si las fuerzas se anulan, se queda clavado. Tiéndele la trampa y lo verás.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Leer la práctica original</a></p></div>
+    <div class="bench" id="lab-potencial" data-load="lab/potencial.js">
+      <script type="application/json">{"go":"De camino","stuck":"Atrapado: las fuerzas se anulan. Aparta un obstáculo"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Empujar y tirar"></canvas>
+      <div class="knobs"><button type="button" class="tap" data-trap>Tender la trampa</button><button type="button" class="tap" data-reset>Empezar de nuevo</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="mapear">
+  <div class="wrap">
+    <div class="about-it"><h2>A oscuras</h2><p>Aquí no hay plano. El robot va dibujando la casa con el láser y elige él solo adónde ir: siempre a lo más cercano que aún no conoce.</p><p>Cada celda guarda una probabilidad. Gris es «ni idea», blanco es libre y negro es pared.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Leer la práctica original</a></p></div>
+    <div class="bench" id="lab-mapear" data-load="lab/mapear.js">
+      <script type="application/json">{"go":"Conoce el {p} % de la casa","done":"Mapa terminado"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="A oscuras"></canvas>
+      <div class="knobs"><label class="check"><input type="checkbox" name="real"> Ver las paredes reales</label><button type="button" class="tap" data-reset>Empezar de nuevo</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Busco prácticas curriculares de 400 horas entre febrero y julio de 2027 en la Comunidad de Madrid. Si tenéis robots, escribidme.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV (PDF)</a></li>
+    </ul>
+    <p class="fine">Los modelos 3D son los de los robots reales. SO-101 de <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, malla simplificada); Calleja, del <a href="https://github.com/JustoDario/stair_climber">repositorio del equipo</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

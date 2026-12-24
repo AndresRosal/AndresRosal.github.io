@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab: robotics algorithms you can touch | Andrés Rosal</title>
+<meta name="description" content="Monte Carlo localisation, path planning, PID line following, potential fields and mapping, running in your browser.">
+<link rel="canonical" href="https://andresrosal.github.io/en/laboratorio/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/laboratorio/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/laboratorio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: robotics algorithms you can touch | Andrés Rosal">
+<meta property="og:description" content="Monte Carlo localisation, path planning, PID line following, potential fields and mapping, running in your browser.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
+</head>
+<body class="in lab">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/laboratorio/">Lab</a>
+    <a href="/en/#habilidades" class="opt">Skills</a>
+    <a href="/en/#quien" class="opt">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/laboratorio/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="open lab">
+  <div class="wrap"><a class="back" href="/en/#proyectos">Back to projects</a>
+    <h1>Go on, try to break it</h1>
+    <p class="lead">Five algorithms from my coursework, rewritten for this site. They are not videos: they run in your browser as you watch, so you can push back.</p>
+    <ul class="jump">
+      <li><a href="#particulas">Kidnap the robot</a></li>
+      <li><a href="#planificar">Put walls in its way</a></li>
+      <li><a href="#linea">Draw it a track</a></li>
+      <li><a href="#potencial">Set a trap</a></li>
+      <li><a href="#mapear">Leave it in the dark</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="station" id="particulas">
+  <div class="wrap">
+    <div class="about-it"><h2>Where am I?</h2><p>The robot has the floor plan but does not know where it is. Every blue tick is a guess. As it moves, the ones that do not match its laser disappear.</p><p>Drag it or kidnap it: it will have to find itself again. This is Monte Carlo localisation.</p><p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Read the original assignment (Spanish)</a></p></div>
+    <div class="bench" id="lab-particulas" data-load="lab/particulas.js">
+      <script type="application/json">{"lost":"It has no idea where it is","near":"Ruling places out","found":"It knows where it is"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Where am I?"></canvas>
+      <div class="knobs"><button type="button" class="tap" data-kidnap>Kidnap the robot</button><button type="button" class="tap" data-reset>Start again</button><label class="knob">Guesses<input type="range" name="n" min="100" max="3000" step="100" value="1400"><output>1400</output></label></div>
+    </div>
+  </div>
+</section>
+
+<section class="station flip" id="planificar">
+  <div class="wrap">
+    <div class="about-it"><h2>Which way do I go?</h2><p>Draw walls, rub them out and move the robot or the goal. The route is recomputed on the spot.</p><p>The wavefront spreads the cost of reaching every cell from the goal: from yellow, near, to blue, far. The random tree tries branches blindly until one gets there.</p><p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Read the original assignment (Spanish)</a></p></div>
+    <div class="bench" id="lab-planificar" data-load="lab/planificar.js">
+      <script type="application/json">{"wave":"Route of {l} cells in {t} ms","rrt":"Route of {l} cells with {n} branches","none":"No way through: leave it a gap"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Which way do I go?"></canvas>
+      <div class="knobs"><div class="seg" role="group" aria-label="Algorithm"><button type="button" data-plan="wave" aria-pressed="true">Wavefront</button><button type="button" data-plan="rrt" aria-pressed="false">Random tree</button></div><button type="button" class="tap" data-reset>Start again</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="linea">
+  <div class="wrap">
+    <div class="about-it"><h2>Follow the line</h2><p>Draw a track in one stroke and let go: the robot follows it with five sensors and a PID.</p><p>Raise the speed and you will see what the derivative term is for: without it, it zigzags and flies off. With a real robot like this we won the Embedded Systems competition.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Read the original assignment (Spanish)</a></p></div>
+    <div class="bench" id="lab-linea" data-load="lab/linea.js">
+      <script type="application/json">{"go":"Rolling","draw":"Close the loop and let go","short":"Draw a longer track","off":"It went off the track","lap":"Lap in {t} s. Best: {b} s"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Follow the line"></canvas>
+      <div class="knobs"><label class="knob">Proportional<input type="range" name="kp" min="0" max="4" step="0.1" value="1.6"><output>1.6</output></label><label class="knob">Derivative<input type="range" name="kd" min="0" max="0.2" step="0.01" value="0.07"><output>0.07</output></label><label class="knob">Speed<input type="range" name="v" min="10" max="90" step="2" value="34"><output>34</output></label><button type="button" class="tap" data-reset>Start again</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station flip" id="potencial">
+  <div class="wrap">
+    <div class="about-it"><h2>Push and pull</h2><p>The goal pulls the car (green), obstacles push it (red) and it heads for the sum (blue). Drag the obstacles while it drives.</p><p>It is fast and needs no map, but it has a weak spot: when the forces cancel out, it gets stuck. Set the trap and see.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Read the original assignment (Spanish)</a></p></div>
+    <div class="bench" id="lab-potencial" data-load="lab/potencial.js">
+      <script type="application/json">{"go":"On its way","stuck":"Trapped: the forces cancel out. Move an obstacle away"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="Push and pull"></canvas>
+      <div class="knobs"><button type="button" class="tap" data-trap>Set the trap</button><button type="button" class="tap" data-reset>Start again</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="mapear">
+  <div class="wrap">
+    <div class="about-it"><h2>In the dark</h2><p>There is no floor plan here. The robot draws the house with its laser and picks where to go by itself: always the nearest place it does not know yet.</p><p>Every cell stores a probability. Grey means “no idea”, white is free and black is wall.</p><p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Read the original assignment (Spanish)</a></p></div>
+    <div class="bench" id="lab-mapear" data-load="lab/mapear.js">
+      <script type="application/json">{"go":"It knows {p}% of the house","done":"Map finished"}</script>
+      <p class="says" data-say role="status"></p>
+      <canvas role="img" aria-label="In the dark"></canvas>
+      <div class="knobs"><label class="check"><input type="checkbox" name="real"> Show the real walls</label><button type="button" class="tap" data-reset>Start again</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

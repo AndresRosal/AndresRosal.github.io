@@ -7,7 +7,7 @@ import { inicio, calleja, tfg, futbolin, laboratorio, scara, noEncontrada } from
 const SITE = 'https://andresrosal.github.io';
 fs.rmSync('assets/js', { recursive: true, force: true });
 await build({
-  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin', 'tfg-mapa', 'scara', 'lab/particulas', 'lab/planificar', 'lab/linea', 'lab/potencial', 'lab/mapear'].map((n) => `src/js/${n}.js`), outbase: 'src/js',
+  entryPoints: ['main', 'hero', 'calleja-3d', 'cabeza-3d', 'tfg-demo', 'futbolin', 'tfg-mapa', 'scara', 'escribe', 'lab/particulas', 'lab/planificar', 'lab/linea', 'lab/potencial', 'lab/mapear'].map((n) => `src/js/${n}.js`), outbase: 'src/js',
   bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', outdir: 'assets/js', chunkNames: 'c-[hash]', logLevel: 'warning',
 });
 await build({ entryPoints: ['src/estilo.css'], bundle: true, minify: true, outfile: 'assets/estilo.css', external: ['*.woff2'], logLevel: 'warning' });

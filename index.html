@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
+<link rel="stylesheet" href="/assets/estilo.css?my0u8vhc">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
+<script type="module" src="/assets/js/main.js?my0u8vhc"></script>
 </head>
 <body class="home">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -40,6 +40,7 @@
   <canvas id="arm" aria-hidden="true"></canvas>
   <img class="fallback" src="/assets/img/brazo.webp" alt="" width="900" height="900">
   <div class="say">
+    <p class="salute" data-salute hidden>Hola, {n}. <a href="#escribe">El brazo te ha escrito algo</a></p>
     <h1>Andrés<br>Rosal</h1>
     <p class="lead">Estudio 4.º de Robótica Software en la URJC. Me gusta que los robots salgan de la pantalla: diseño piezas, las cableo y las hago moverse.</p>
     <p class="when">Busco prácticas de febrero a julio de 2027.</p>
@@ -127,14 +128,22 @@
 <section class="labband">
   <div class="wrap">
     <h2>Entra al laboratorio y rómpelo todo</h2>
-    <p class="lead">Mis prácticas de robótica, funcionando en tu navegador. Sin instalar nada.</p>
-    <ul>
-      <li><a href="/laboratorio/#particulas"><b>Secuestra al robot</b> y mira cómo averigua dónde está</a></li>
-      <li><a href="/laboratorio/#planificar"><b>Ponle paredes</b> y buscará otro camino</a></li>
-      <li><a href="/laboratorio/#linea"><b>Dibuja un circuito</b> y lo recorrerá</a></li>
-      <li><a href="/laboratorio/#mapear"><b>Déjalo a oscuras</b> y se hará su propio mapa</a></li>
-      <li><a href="/scara/"><b>Juega contra un brazo</b> al tres en raya</a></li>
-    </ul>
+    <p class="lead">Mis prácticas de robótica, funcionando en tu navegador. Este robot tiene el plano de la casa, pero no sabe en qué punto está: cada raya azul es una suposición.</p>
+    <div class="live">
+      <div class="bench" id="lab-particulas" data-load="lab/particulas.js">
+        <script type="application/json">{"lost":"No tiene ni idea de dónde está","near":"Va descartando sitios","found":"Ya sabe dónde está"}</script>
+        <p class="says" data-say role="status">No sabe dónde está</p>
+        <canvas role="img" aria-label="Robot localizándose en una casa"></canvas>
+        <div class="knobs"><button type="button" class="tap" data-kidnap>Secuestrar al robot</button><button type="button" class="tap" data-reset>Empezar de nuevo</button><span hidden><label class="knob"><input type="range" name="n" min="100" max="3000" step="100" value="1400"><output>1400</output></label></span></div>
+      </div>
+      <ul>
+        <li><a href="/laboratorio/#planificar"><b>Ponle paredes</b> y buscará otro camino</a></li>
+        <li><a href="/laboratorio/#linea"><b>Dibuja un circuito</b> y lo recorrerá</a></li>
+        <li><a href="/laboratorio/#potencial"><b>Tiéndele una trampa</b> y se quedará clavado</a></li>
+        <li><a href="/laboratorio/#mapear"><b>Déjalo a oscuras</b> y se hará su propio mapa</a></li>
+        <li><a href="/scara/"><b>Juega contra un brazo</b> al tres en raya</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -179,6 +188,20 @@
         <li><b>Dos hackathons más</b> II Hackathon URJC (emprendimiento) y MAD Hack (blockchain), 2025.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="writes" id="escribe" data-load="escribe.js">
+  <script type="application/json">{"hi":"HOLA","busy":"Escribiendo…","ask":"¿Y tú, de dónde vienes?","done":"Encantado, {n}","copy":"Copiar enlace a este saludo","copied":"Enlace copiado"}</script>
+  <canvas role="img" aria-label="Un brazo robótico escribe con un rotulador en una hoja"></canvas>
+  <div class="wrap">
+    <h2>Te lo escribe el brazo</h2>
+    <form>
+      <label for="nombre">Tu nombre o el de tu empresa</label>
+      <span><input id="nombre" name="nombre" maxlength="22" autocomplete="organization" required><button>Que lo escriba</button></span>
+    </form>
+    <p role="status"></p>
+    <button type="button" class="tap" data-link>Copiar enlace a este saludo</button>
   </div>
 </section>
 </main>

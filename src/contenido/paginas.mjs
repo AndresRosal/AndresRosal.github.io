@@ -88,6 +88,7 @@ export function inicio({ _, i, pre, videos }) {
   <canvas id="arm" aria-hidden="true"></canvas>
   <img class="fallback" src="/assets/img/brazo.webp" alt="" width="900" height="900">
   <div class="say">
+    <p class="salute" data-salute hidden>${_('Hola, {n}.', 'Hello, {n}.')} <a href="#escribe">${_('El brazo te ha escrito algo', 'The arm has something for you')}</a></p>
     <h1>Andrés<br>Rosal</h1>
     <p class="lead">${_('Estudio 4.º de Robótica Software en la URJC. Me gusta que los robots salgan de la pantalla: diseño piezas, las cableo y las hago moverse.', 'Final-year Robotics Software student at URJC, Madrid. I like robots to leave the screen: I design parts, wire them up and make them move.')}</p>
     <p class="when">${_('Busco prácticas de febrero a julio de 2027.', 'Looking for an internship from February to July 2027.')}</p>
@@ -151,14 +152,22 @@ export function inicio({ _, i, pre, videos }) {
 <section class="labband">
   <div class="wrap">
     <h2>${_('Entra al laboratorio y rómpelo todo', 'Step into the lab and break things')}</h2>
-    <p class="lead">${_('Mis prácticas de robótica, funcionando en tu navegador. Sin instalar nada.', 'My robotics coursework, running in your browser. Nothing to install.')}</p>
-    <ul>
-      <li><a href="${pre}laboratorio/#particulas"><b>${_('Secuestra al robot', 'Kidnap the robot')}</b> ${_('y mira cómo averigua dónde está', 'and watch it work out where it is')}</a></li>
-      <li><a href="${pre}laboratorio/#planificar"><b>${_('Ponle paredes', 'Put up walls')}</b> ${_('y buscará otro camino', 'and it will look for another way')}</a></li>
-      <li><a href="${pre}laboratorio/#linea"><b>${_('Dibuja un circuito', 'Draw a track')}</b> ${_('y lo recorrerá', 'and it will race round it')}</a></li>
-      <li><a href="${pre}laboratorio/#mapear"><b>${_('Déjalo a oscuras', 'Leave it in the dark')}</b> ${_('y se hará su propio mapa', 'and it will draw its own map')}</a></li>
-      <li><a href="${pre}scara/"><b>${_('Juega contra un brazo', 'Play against an arm')}</b> ${_('al tres en raya', 'at noughts and crosses')}</a></li>
-    </ul>
+    <p class="lead">${_('Mis prácticas de robótica, funcionando en tu navegador. Este robot tiene el plano de la casa, pero no sabe en qué punto está: cada raya azul es una suposición.', 'My robotics coursework, running in your browser. This robot has the floor plan of the house but does not know where in it it is: every blue tick is a guess.')}</p>
+    <div class="live">
+      <div class="bench" id="lab-particulas" data-load="lab/particulas.js">
+        ${json(DUDAS(_))}
+        <p class="says" data-say role="status">${_('No sabe dónde está', 'It does not know where it is')}</p>
+        <canvas role="img" aria-label="${_('Robot localizándose en una casa', 'Robot localising itself in a house')}"></canvas>
+        <div class="knobs">${pulsa('data-kidnap', _('Secuestrar al robot', 'Kidnap the robot'))}${pulsa('data-reset', _('Empezar de nuevo', 'Start again'))}<span hidden>${perilla('n', '', 100, 3000, 100, 1400)}</span></div>
+      </div>
+      <ul>
+        <li><a href="${pre}laboratorio/#planificar"><b>${_('Ponle paredes', 'Put up walls')}</b> ${_('y buscará otro camino', 'and it will look for another way')}</a></li>
+        <li><a href="${pre}laboratorio/#linea"><b>${_('Dibuja un circuito', 'Draw a track')}</b> ${_('y lo recorrerá', 'and it will race round it')}</a></li>
+        <li><a href="${pre}laboratorio/#potencial"><b>${_('Tiéndele una trampa', 'Set it a trap')}</b> ${_('y se quedará clavado', 'and it will freeze')}</a></li>
+        <li><a href="${pre}laboratorio/#mapear"><b>${_('Déjalo a oscuras', 'Leave it in the dark')}</b> ${_('y se hará su propio mapa', 'and it will draw its own map')}</a></li>
+        <li><a href="${pre}scara/"><b>${_('Juega contra un brazo', 'Play against an arm')}</b> ${_('al tres en raya', 'at noughts and crosses')}</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -194,6 +203,20 @@ ${mas(_, i, videos, pre)}
         <li><b>${_('Dos hackathons más', 'Two more hackathons')}</b> ${_('II Hackathon URJC (emprendimiento) y MAD Hack (blockchain), 2025.', 'II Hackathon URJC (entrepreneurship) and MAD Hack (blockchain), 2025.')}</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="writes" id="escribe" data-load="escribe.js">
+  ${json({ hi: _('HOLA', 'HELLO'), busy: _('Escribiendo…', 'Writing…'), ask: _('¿Y tú, de dónde vienes?', 'And where are you from?'), done: _('Encantado, {n}', 'Nice to meet you, {n}'), copy: _('Copiar enlace a este saludo', 'Copy a link to this greeting'), copied: _('Enlace copiado', 'Link copied') })}
+  <canvas role="img" aria-label="${_('Un brazo robótico escribe con un rotulador en una hoja', 'A robot arm writing on a sheet of paper with a marker')}"></canvas>
+  <div class="wrap">
+    <h2>${_('Te lo escribe el brazo', 'The arm will write it for you')}</h2>
+    <form>
+      <label for="nombre">${_('Tu nombre o el de tu empresa', 'Your name or your company’s')}</label>
+      <span><input id="nombre" name="nombre" maxlength="22" autocomplete="organization" required><button>${_('Que lo escriba', 'Write it')}</button></span>
+    </form>
+    <p role="status"></p>
+    <button type="button" class="tap" data-link>${_('Copiar enlace a este saludo', 'Copy a link to this greeting')}</button>
   </div>
 </section>`,
   };
@@ -435,6 +458,7 @@ const ficha = (_, { id, mod, titulo, texto, controles, dice, datos, enlace, giro
     </div>
   </div>
 </section>`;
+const DUDAS = (_) => ({ lost: _('No tiene ni idea de dónde está', 'It has no idea where it is'), near: _('Va descartando sitios', 'Ruling places out'), found: _('Ya sabe dónde está', 'It knows where it is') });
 const perilla = (nombre, texto, min, max, paso, valor) => `<label class="knob">${texto}<input type="range" name="${nombre}" min="${min}" max="${max}" step="${paso}" value="${valor}"><output>${valor}</output></label>`;
 const pulsa = (attr, texto) => `<button type="button" class="tap" ${attr}>${texto}</button>`;
 
@@ -461,7 +485,7 @@ export function laboratorio({ _, i, pre }) {
 </section>
 ${ficha(_, { id: 'particulas', mod: 'lab/particulas', titulo: _('¿Dónde estoy?', 'Where am I?'), enlace: RS + 'p5_montecarlo.html',
     texto: [_('El robot tiene el plano de la casa, pero no sabe en qué punto está. Cada raya azul es una suposición. Al moverse, las que no cuadran con lo que ve su láser desaparecen.', 'The robot has the floor plan but does not know where it is. Every blue tick is a guess. As it moves, the ones that do not match its laser disappear.'), _('Arrástralo o secuéstralo: tendrá que volver a encontrarse. Se llama localización Monte Carlo.', 'Drag it or kidnap it: it will have to find itself again. This is Monte Carlo localisation.')],
-    dice: '', datos: { lost: _('No tiene ni idea de dónde está', 'It has no idea where it is'), near: _('Va descartando sitios', 'Ruling places out'), found: _('Ya sabe dónde está', 'It knows where it is') },
+    dice: '', datos: DUDAS(_),
     controles: pulsa('data-kidnap', _('Secuestrar al robot', 'Kidnap the robot')) + otra + perilla('n', _('Suposiciones', 'Guesses'), 100, 3000, 100, 1400) })}
 ${ficha(_, { id: 'planificar', mod: 'lab/planificar', giro: 1, titulo: _('¿Por dónde voy?', 'Which way do I go?'), enlace: RS + 'p4_almacen.html',
     texto: [_('Dibuja paredes, bórralas y mueve el robot o la meta. La ruta se recalcula al momento.', 'Draw walls, rub them out and move the robot or the goal. The route is recomputed on the spot.'), _('El frente de onda reparte desde la meta lo que cuesta llegar a cada celda: del amarillo, cerca, al azul, lejos. El árbol aleatorio prueba ramas a ciegas hasta que una llega.', 'The wavefront spreads the cost of reaching every cell from the goal: from yellow, near, to blue, far. The random tree tries branches blindly until one gets there.')],

@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#ffc914">
 <link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/estilo.css?my0tsf4f">
+<link rel="stylesheet" href="/assets/estilo.css?my0u8vhc">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
-<script type="module" src="/assets/js/main.js?my0tsf4f"></script>
+<script type="module" src="/assets/js/main.js?my0u8vhc"></script>
 </head>
 <body class="home">
 <a class="skip" href="#contenido">Skip to content</a>
@@ -40,6 +40,7 @@
   <canvas id="arm" aria-hidden="true"></canvas>
   <img class="fallback" src="/assets/img/brazo.webp" alt="" width="900" height="900">
   <div class="say">
+    <p class="salute" data-salute hidden>Hello, {n}. <a href="#escribe">The arm has something for you</a></p>
     <h1>Andrés<br>Rosal</h1>
     <p class="lead">Final-year Robotics Software student at URJC, Madrid. I like robots to leave the screen: I design parts, wire them up and make them move.</p>
     <p class="when">Looking for an internship from February to July 2027.</p>
@@ -127,14 +128,22 @@
 <section class="labband">
   <div class="wrap">
     <h2>Step into the lab and break things</h2>
-    <p class="lead">My robotics coursework, running in your browser. Nothing to install.</p>
-    <ul>
-      <li><a href="/en/laboratorio/#particulas"><b>Kidnap the robot</b> and watch it work out where it is</a></li>
-      <li><a href="/en/laboratorio/#planificar"><b>Put up walls</b> and it will look for another way</a></li>
-      <li><a href="/en/laboratorio/#linea"><b>Draw a track</b> and it will race round it</a></li>
-      <li><a href="/en/laboratorio/#mapear"><b>Leave it in the dark</b> and it will draw its own map</a></li>
-      <li><a href="/en/scara/"><b>Play against an arm</b> at noughts and crosses</a></li>
-    </ul>
+    <p class="lead">My robotics coursework, running in your browser. This robot has the floor plan of the house but does not know where in it it is: every blue tick is a guess.</p>
+    <div class="live">
+      <div class="bench" id="lab-particulas" data-load="lab/particulas.js">
+        <script type="application/json">{"lost":"It has no idea where it is","near":"Ruling places out","found":"It knows where it is"}</script>
+        <p class="says" data-say role="status">It does not know where it is</p>
+        <canvas role="img" aria-label="Robot localising itself in a house"></canvas>
+        <div class="knobs"><button type="button" class="tap" data-kidnap>Kidnap the robot</button><button type="button" class="tap" data-reset>Start again</button><span hidden><label class="knob"><input type="range" name="n" min="100" max="3000" step="100" value="1400"><output>1400</output></label></span></div>
+      </div>
+      <ul>
+        <li><a href="/en/laboratorio/#planificar"><b>Put up walls</b> and it will look for another way</a></li>
+        <li><a href="/en/laboratorio/#linea"><b>Draw a track</b> and it will race round it</a></li>
+        <li><a href="/en/laboratorio/#potencial"><b>Set it a trap</b> and it will freeze</a></li>
+        <li><a href="/en/laboratorio/#mapear"><b>Leave it in the dark</b> and it will draw its own map</a></li>
+        <li><a href="/en/scara/"><b>Play against an arm</b> at noughts and crosses</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -179,6 +188,20 @@
         <li><b>Two more hackathons</b> II Hackathon URJC (entrepreneurship) and MAD Hack (blockchain), 2025.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="writes" id="escribe" data-load="escribe.js">
+  <script type="application/json">{"hi":"HELLO","busy":"Writing…","ask":"And where are you from?","done":"Nice to meet you, {n}","copy":"Copy a link to this greeting","copied":"Link copied"}</script>
+  <canvas role="img" aria-label="A robot arm writing on a sheet of paper with a marker"></canvas>
+  <div class="wrap">
+    <h2>The arm will write it for you</h2>
+    <form>
+      <label for="nombre">Your name or your company’s</label>
+      <span><input id="nombre" name="nombre" maxlength="22" autocomplete="organization" required><button>Write it</button></span>
+    </form>
+    <p role="status"></p>
+    <button type="button" class="tap" data-link>Copy a link to this greeting</button>
   </div>
 </section>
 </main>

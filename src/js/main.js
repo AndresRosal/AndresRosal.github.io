@@ -16,3 +16,10 @@ document.querySelectorAll('[data-load]').forEach((el) => {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '500px' });
   io.observe(el);
 });
+// Saludo personal: andresrosal.github.io/?hola=Empresa
+const hola = (new URLSearchParams(location.search).get('hola') || '').replace(/[^\p{L}\p{N} .,&'’+/:!-]/gu, '').trim().slice(0, 22);
+if (hola) {
+  const p = document.querySelector('[data-salute]');
+  if (p) { p.hidden = false; p.firstChild.data = p.firstChild.data.replace('{n}', hola); }
+  const l = document.querySelector('.lang'); if (l) l.href += `?hola=${encodeURIComponent(hola)}`;
+}

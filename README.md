@@ -9,6 +9,7 @@ Mi web personal: https://andresrosal.github.io
 
 - **Textos:** `src/contenido/paginas.mjs` (portada y páginas de proyecto) y `src/contenido/proyectos.mjs` ("Más robots"). Cada texto va dos veces: español e inglés.
 - **Vídeos:** déjalos en `videos/<proyecto>/` y ejecuta `npm run build`. Instrucciones en [`videos/LEEME.md`](videos/LEEME.md).
+- **Saludo para una empresa:** manda `https://andresrosal.github.io/?hola=Nombre` y la portada la saluda; al final, el brazo escribe su nombre. En inglés, `/en/?hola=Nombre`.
 - **CV en PDF:** `src/cv/cv.mjs`.
 - **Aspecto:** `src/estilo.css`.
 - **3D y juego:** `src/js/`.

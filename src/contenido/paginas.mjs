@@ -558,7 +558,11 @@ ${videoteca(videos.scara, i, _('Vídeos', 'Videos'))}
   };
 }
 
-export const noEncontrada = () => ({
-  title: 'Página no encontrada | Andrés Rosal', desc: 'Esta página no existe.', tone: 'in',
-  body: '<section class="open"><div class="wrap"><h1>Aquí no hay nada</h1><p class="lead">La página no existe o ha cambiado de sitio. <span lang="en">This page does not exist.</span></p><p><a class="btn" href="/">Ir al inicio</a> <a class="btn line" href="/en/" lang="en">English home</a></p></div></section>',
-});
+export const noEncontrada = () => {
+  const _ = (es) => es;
+  return {
+    title: 'Página no encontrada | Andrés Rosal', desc: 'Esta página no existe.', tone: 'in',
+    body: `<section class="open perdido"><div class="wrap"><h1>Te has perdido. Él también</h1><p class="lead">Esta página no existe. Mientras el robot averigua dónde está, tú puedes volver al inicio. <span lang="en">This page does not exist.</span></p><p class="cta"><a class="btn" href="/">Ir al inicio</a> <a class="btn line" href="/en/" lang="en">English home</a></p>
+<div class="bench" id="lab-particulas" data-load="lab/particulas.js">${json(DUDAS(_))}<p class="says" data-say role="status">No tiene ni idea de dónde está</p><canvas role="img" aria-label="Robot localizándose en una casa"></canvas><div class="knobs">${pulsa('data-kidnap', 'Secuestrar al robot')}${pulsa('data-reset', 'Empezar de nuevo')}<span hidden>${perilla('n', '', 100, 3000, 100, 1400)}</span></div></div></div></section>`,
+  };
+};

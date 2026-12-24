@@ -75,7 +75,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${SITE}/assets/img/og.jpg">
+<meta property="og:image" content="${SITE}/assets/img/og${slug ? '-' + slug.slice(0, -1) : ''}.jpg">
 <meta property="og:locale" content="${_('es_ES', 'en_GB')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffc914">

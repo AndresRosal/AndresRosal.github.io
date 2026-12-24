@@ -21,7 +21,7 @@ const escribir = (out, html) => {
     const up = '../'.repeat(out.split(path.sep).length - 1) || './';
     html = html.replace(/(href|src|poster|data-base)="\/([^"]*)"/g, (m, a, u) => {
       const [p, h] = u.split('#');
-      return `${a}="${up}${p === '' || p.endsWith('/') ? p + 'index.html' : p}${h ? '#' + h : ''}"`;
+      return `${a}="${up}${a !== 'data-base' && (p === '' || p.endsWith('/')) ? p + 'index.html' : p}${h ? '#' + h : ''}"`;
     });
     out = path.join(vista, out);
   }

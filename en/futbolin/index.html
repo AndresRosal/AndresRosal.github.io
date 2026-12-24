@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A football table that wants to play by itself | Andrés Rosal</title>
+<meta name="description" content="Autonomous football table at Robotech, the URJC robotics society. Project led by Andrés Rosal: goal detection, automatic scoreboard and lights.">
+<link rel="canonical" href="https://andresrosal.github.io/en/futbolin/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/futbolin/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/futbolin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A football table that wants to play by itself | Andrés Rosal">
+<meta property="og:description" content="Autonomous football table at Robotech, the URJC robotics society. Project led by Andrés Rosal: goal detection, automatic scoreboard and lights.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="in green">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/#habilidades">Skills</a>
+    <a href="/en/#quien">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/futbolin/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="open green">
+  <div class="wrap"><a class="back" href="/en/#proyectos">Back to projects</a>
+    <h1>A football table that wants to play by itself</h1>
+    <p class="lead">It is a team project at Robotech and I lead it. The idea is for a machine to run one side of the table so you can play a match against it. We started in November 2026.</p>
+    
+<div class="game" id="futbolin" data-load="futbolin.js">
+  <script type="application/json">{"demo":"PLAYING ITSELF","live":"IN PLAY","goal":"GOAL!","win":"YOU WIN","lose":"THE MACHINE WINS","ready":"READY","restart":"Start again"}</script>
+  <div class="board">
+    <p><span>You</span><b data-score>0</b></p>
+    <p class="state" data-status role="status"></p>
+    <p><b data-score>0</b><span>The machine</span></p>
+  </div>
+  <canvas tabindex="0" role="img" aria-label="Table football. Up and down arrows to move, space to shoot."></canvas>
+  <div class="under">
+    <button type="button" class="btn" data-start>Play against the machine</button>
+    <p class="note">You play yellow: move the mouse or your finger and press to shoot. First to three. It is a game made for this site, not the real table’s software.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>What it already does</h2>
+  <dl class="parts">
+    <div><dt>Detects goals</dt><dd>An infrared barrier in each goal, with an ESP32 and FreeRTOS. The interrupt only records the instant; a separate task filters 2 ms so bounces do not count.</dd></div>
+    <div><dt>Keeps the score</dt><dd>The goals report over MQTT and a Node-RED panel adds them up. Only the change from clear to blocked counts, so it does not invent goals when reconnecting.</dd></div>
+    <div><dt>Lights up</dt><dd>A strip of 120 LEDs with seven modes, also controlled over MQTT.</dd></div>
+  </dl>
+</section>
+
+
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>What comes next</h2>
+    <p>Making the rods move on their own: see the ball, decide and shoot. It is at the design stage.</p>
+  </div>
+  <div>
+    <h2>The team</h2>
+    <p>Several Robotech members are building it. I coordinate the project and the design. <a href="https://github.com/RoboTech-URJC/Futbolin">See the team repository</a></p>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,249 @@
+[
+{
+"img": "0018",
+"q": [
+{
+"o": "refrigerator",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+13.5,
+18.5
+],
+"s": 19.3
+},
+{
+"o": "chair",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.1
+},
+{
+"o": "coffee table",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.5
+}
+]
+},
+{
+"img": "0015",
+"q": [
+{
+"o": "chair",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+58.8,
+31.5
+],
+"s": 17.9
+},
+{
+"o": "trash can",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+22.0,
+47.5
+],
+"s": 3.2
+},
+{
+"o": "bed",
+"real": true,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.5
+},
+{
+"o": "desk",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+43.4,
+28.8
+],
+"s": 3.0
+},
+{
+"o": "kitchen table",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.4
+},
+{
+"o": "wardrobe",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.0
+}
+]
+},
+{
+"img": "0009",
+"q": [
+{
+"o": "trash can",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+3.2,
+49.4
+],
+"s": 16.8
+},
+{
+"o": "bed",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+48.4,
+20.8
+],
+"s": 2.8
+},
+{
+"o": "sofa",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 1.9
+},
+{
+"o": "television",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 1.9
+}
+]
+},
+{
+"img": "0003",
+"q": [
+{
+"o": "refrigerator",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+88.8,
+15.8
+],
+"s": 18.0
+},
+{
+"o": "kitchen table",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+45.8,
+18.5
+],
+"s": 2.9
+},
+{
+"o": "television",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 1.9
+},
+{
+"o": "bed",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 1.9
+}
+]
+},
+{
+"img": "0019",
+"q": [
+{
+"o": "chair",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+43.8,
+43.8
+],
+"s": 19.5
+},
+{
+"o": "sofa",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.4
+},
+{
+"o": "desk",
+"real": false,
+"saw": true,
+"ok": false,
+"p": [
+52.5,
+47.5
+],
+"s": 3.2
+}
+]
+},
+{
+"img": "0014",
+"q": [
+{
+"o": "chair",
+"real": true,
+"saw": true,
+"ok": true,
+"p": [
+78.1,
+28.8
+],
+"s": 21.6
+},
+{
+"o": "refrigerator",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 1.9
+},
+{
+"o": "sofa",
+"real": false,
+"saw": false,
+"ok": false,
+"p": null,
+"s": 2.0
+}
+]
+}
+]

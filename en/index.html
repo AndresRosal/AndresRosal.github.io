@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrés Rosal, robotics software</title>
+<meta name="description" content="Final-year Robotics Software Engineering student at URJC, Madrid. Robots that climb steps, navigate and see. Looking for an internship from February to July 2027.">
+<link rel="canonical" href="https://andresrosal.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrés Rosal, robotics software">
+<meta property="og:description" content="Final-year Robotics Software Engineering student at URJC, Madrid. Robots that climb steps, navigate and see. Looking for an internship from February to July 2027.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="home">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/#habilidades">Skills</a>
+    <a href="/en/#quien">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="hero" data-load="hero.js" data-eager>
+  <canvas id="arm" aria-hidden="true"></canvas>
+  <img class="fallback" src="/assets/img/brazo.webp" alt="" width="900" height="900">
+  <div class="say">
+    <h1>Andrés<br>Rosal</h1>
+    <p class="lead">Final-year Robotics Software student at URJC, Madrid. I like robots to leave the screen: I design parts, wire them up and make them move.</p>
+    <p class="when">Looking for an internship from February to July 2027.</p>
+    <p class="cta"><a class="btn" href="mailto:a.rosal.2023@alumnos.urjc.es">Email me</a> <a class="btn line" href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV</a></p>
+  </div>
+  <button type="button" id="arm-pick" class="pick">Make it move a block</button>
+</section>
+
+<section class="fit wrap">
+  <h2>In case you are looking for someone for your team</h2>
+  <dl>
+    <div><dt>When</dt><dd>February to July 2027. 400 hours.</dd></div>
+    <div><dt>How</dt><dd>Curricular internship (18 ECTS) under a URJC agreement.</dd></div>
+    <div><dt>Where</dt><dd>Madrid region, on site or hybrid.</dd></div>
+    <div><dt>What I am good for</dt><dd>ROS 2, C++ and Python; navigation and vision. Also CAD, 3D printing and wiring: on a single robot I did the body, the wiring diagram and part of the calibration.</dd></div>
+    <div><dt>What draws me</dt><dd>Physical robots, better still with AI in them. Mobile robots, navigation and logistics.</dd></div>
+  </dl>
+</section>
+
+<div id="proyectos">
+<section class="feature floor">
+  <div class="wrap head">
+    <h2>Calleja climbs steps on two legs</h2>
+    <div><p>A wheelless robot built from scratch by a team of four for our Mechatronics course. It crawls, presses its face against the step and pushes itself up. It has climbed a real 178 mm step.</p>
+    <a class="go" href="/en/calleja/">See how it is made</a></div>
+  </div>
+  
+<div class="viewer" data-viewer data-load="calleja-3d.js">
+  <canvas id="calleja3d" role="img" aria-label="3D model of Calleja: a yellow head with two legs. Drag to rotate."></canvas>
+  <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="modes">
+    <div class="seg" role="group" aria-label="What to show">
+      <button type="button" data-mode="climb" aria-pressed="true">Climb</button>
+      <button type="button" data-mode="crawl" aria-pressed="false">Crawl</button>
+      <button type="button" data-mode="fold" aria-pressed="false">Fold</button>
+      <button type="button" data-mode="mine" aria-pressed="false">My part</button>
+    </div>
+    <p data-note="mine" hidden>In yellow, the head: I designed it in FreeCAD. All the electronics go inside.</p>
+    <p data-note="climb">A 178 mm step, using the movements we calibrated on the real robot. At six times its speed.</p>
+    <p data-note="crawl" hidden>The head rests on the floor and both legs push at once.</p>
+    <p data-note="fold" hidden>Folded it measures 242 × 214 × 125 mm and fits the 25 cm cube the course required.</p>
+  </div>
+</div>
+</section>
+
+<section class="feature blue">
+  <div class="wrap head">
+    <h2>A robot that goes to whatever you ask for</h2>
+    <div><p>My bachelor’s thesis. Say “refrigerator”, a vision-language model points at it in the camera image and the robot drives there. It works in simulation, with everything running locally.</p>
+    <a class="go" href="/en/tfg/">See how it works</a></div>
+  </div>
+  <div class="wrap">
+<div class="ask" id="tfg-demo" data-load="tfg-demo.js">
+  <script type="application/json">{"photo":"Photo","time":"It took {s} s.","objects":{"refrigerator":"refrigerator","sofa":"sofa","television":"television","kitchen table":"kitchen table","chair":"chair","wardrobe":"wardrobe","trash can":"trash can","bed":"bed","coffee table":"coffee table","desk":"desk"},"hit":["It sees it, and it is right.","The robot would head for the line: there it is ({o})."],"ghost":["It makes it up.","There is no such thing in the photo ({o}), yet it points at it. That is why the robot will have to confirm on arrival."],"miss":["It misses it, and it is there.","It fails with this one ({o}): only part of it shows."],"none":["It is not there, and it knows.","The robot stays put ({o})."]}</script>
+  <div class="shot"><img data-base="/assets/img/tfg/" src="/assets/img/tfg/0018.webp" width="640" height="480" alt="What the robot camera sees in the simulated house"><i class="beam" hidden></i><i class="dot" hidden></i></div>
+  <div class="talk">
+    <h3>Ask it to look for:</h3>
+    <div class="asks"></div>
+    <p class="answer" role="status"><b></b> <span></span></p>
+    <div class="thumbs" role="group" aria-label="Change photo"></div>
+    <p class="note">Real answers, saved from my tests with Qwen3-VL-2B on my laptop, with no graphics card.</p>
+  </div>
+</div></div>
+</section>
+
+<section class="feature green">
+  <div class="wrap head">
+    <h2>A football table that wants to play by itself</h2>
+    <div><p>I lead this project at Robotech, the URJC robotics society. So far the goals detect scoring, the scoreboard updates itself and there are lights. The rods come next.</p>
+    <a class="go" href="/en/futbolin/">See where it stands</a></div>
+  </div>
+  <div class="wrap">
+<div class="game" id="futbolin" data-load="futbolin.js">
+  <script type="application/json">{"demo":"PLAYING ITSELF","live":"IN PLAY","goal":"GOAL!","win":"YOU WIN","lose":"THE MACHINE WINS","ready":"READY","restart":"Start again"}</script>
+  <div class="board">
+    <p><span>You</span><b data-score>0</b></p>
+    <p class="state" data-status role="status"></p>
+    <p><b data-score>0</b><span>The machine</span></p>
+  </div>
+  <canvas tabindex="0" role="img" aria-label="Table football. Up and down arrows to move, space to shoot."></canvas>
+  <div class="under">
+    <button type="button" class="btn" data-start>Play against the machine</button>
+    <p class="note">You play yellow: move the mouse or your finger and press to shoot. First to three. It is a game made for this site, not the real table’s software.</p>
+  </div>
+</div></div>
+</section>
+</div>
+
+
+<section class="more" id="mas">
+  <div class="wrap">
+    <h2>More robots</h2>
+    <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="" aria-pressed="true">All</button><button type="button" data-filter="nav" aria-pressed="false">Navigation and maps</button><button type="button" data-filter="plan" aria-pressed="false">Planning</button><button type="button" data-filter="vision" aria-pressed="false">Vision</button><button type="button" data-filter="ia" aria-pressed="false">AI</button><button type="button" data-filter="brazos" aria-pressed="false">Robot arms</button><button type="button" data-filter="elec" aria-pressed="false">Electronics</button></div>
+    <p class="sr" role="status" data-text="{n} projects"></p>
+    <ul class="grid"><li data-tags="brazos ia"><div class="pic"><img src="/assets/img/proyectos/so.webp" alt="Simulation of two yellow robot arms in front of a painting" loading="lazy"></div><h3>Two arms that explain a painting</h3><p>Two SO-101 arms acting as a guide through gestures. Team project at the Leukerbad hackathon (Switzerland); I was in charge of training the arms. Second place in our track.</p></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/siguelineas.svg" alt="Drawing of a small robot following a black line" loading="lazy"></div><h3>The fastest line follower in class</h3><p>An Arduino for the motors and an ESP32 to report over WiFi and MQTT. We built it in a pair and won the Embedded Systems competition.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/alm.webp" alt="Warehouse map with the explored route tree in blue" loading="lazy"></div><h3>A warehouse robot that moves shelves</h3><p>Plans with OMPL in three increasingly realistic versions: as a circle, with its real footprint, and as a vehicle that steers like a car.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Read how I did it (Spanish)<span class="sr">: A warehouse robot that moves shelves</span></a></li><li data-tags="ia vision"><div class="pic"><img src="/assets/img/proyectos/cond.webp" alt="Simulated Formula 1 car following a red line" loading="lazy"></div><h3>An F1 car driven by a neural network</h3><p>A PilotNet-style network looks at the camera and decides speed and steering. It completes the lap with no colour filter and no PID.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p6_conduccion.html">Read how I did it (Spanish)<span class="sr">: An F1 car driven by a neural network</span></a></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/mc.webp" alt="House map with blue particles clustered around the robot" loading="lazy"></div><h3>Finding out where you are with 6,000 guesses</h3><p>Monte Carlo localisation: a particle filter discards positions that do not match the laser until it finds the robot.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Read how I did it (Spanish)<span class="sr">: Finding out where you are with 6,000 guesses</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/park.webp" alt="Yellow car manoeuvring to park between two white cars, seen from above" loading="lazy"></div><h3>A car that parks itself</h3><p>Looks for a gap with a 3D LiDAR, reverses in and centres itself between the two cars.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p3_autoparking.html">Read how I did it (Spanish)<span class="sr">: A car that parks itself</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/rover.webp" alt="Simulated rover holding a blue cube above a red one" loading="lazy"></div><h3>A rover that stacks cubes</h3><p>Rover with an arm in Gazebo: the base is teleoperated and the arm moves with MoveIt.</p><a href="https://github.com/AndresRosal/MS_practica3">See the code<span class="sr">: A rover that stacks cubes</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/map.webp" alt="The real warehouse on the left; on the right, the map the robot builds" loading="lazy"></div><h3>Mapping an unknown warehouse</h3><p>The robot explores on its own and uses the laser to build a probabilistic occupancy map (Bayes in log-odds).</p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Read how I did it (Spanish)<span class="sr">: Mapping an unknown warehouse</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/cafe.webp" alt="Breadboard build with a blue LCD, sensors and lit LEDs" loading="lazy"></div><h3>A coffee machine on Arduino</h3><p>Sensors, display and admin menu built with a state machine, interrupts and a watchdog. Not a single delay().</p><a href="https://github.com/AndresRosal/SE_p3">See the code<span class="sr">: A coffee machine on Arduino</span></a></li><li data-tags="vision nav"><div class="pic"><img src="/assets/img/proyectos/dron.webp" alt="Simulated drone over the sea next to a person in the water" loading="lazy"></div><h3>A drone that looks for castaways</h3><p>Sweeps the sea in a spiral, detects faces with OpenCV and returns to the boat to recharge when the battery runs low.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p2_rescate.html">Read how I did it (Spanish)<span class="sr">: A drone that looks for castaways</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/scara.webp" alt="3D model of a red and black SCARA arm" loading="lazy"></div><h3>A SCARA that plays noughts and crosses</h3><p>A project I take part in at Robotech, the robotics society at URJC.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/asp.webp" alt="House map with the clean areas in white and green" loading="lazy"></div><h3>A vacuum that leaves no corner behind</h3><p>Splits the house into cells, sweeps it in zigzag and uses BFS to get back to what it left pending.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p1_aspiradora.html">Read how I did it (Spanish)<span class="sr">: A vacuum that leaves no corner behind</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/plc.webp" alt="Simulated conveyor belt with blue and green parts" loading="lazy"></div><h3>A station that sorts parts</h3><p>Automation with a Siemens S7-1200 PLC and Factory I/O, designed with GRAFCET. Group work.</p></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/obs.webp" alt="Laser readings with attraction and repulsion arrows" loading="lazy"></div><h3>Avoiding by pushing and pulling</h3><p>Potential fields: the goal attracts the car and obstacles repel it.</p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Read how I did it (Spanish)<span class="sr">: Avoiding by pushing and pulling</span></a></li><li data-tags="vision"><div class="pic"><img src="/assets/img/proyectos/f1.webp" alt="Simulated Montmeló circuit seen from above" loading="lazy"></div><h3>The same F1, the classic way</h3><p>OpenCV vision and two PIDs, one for steering and one for speed.</p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Read how I did it (Spanish)<span class="sr">: The same F1, the classic way</span></a></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/nav.webp" alt="Street map and, next to it, its cost map" loading="lazy"></div><h3>Reaching any point in a city</h3><p>Click a destination, a wavefront computes the cost of every street and the car follows it down.</p><a href="https://andresrosal.github.io/RoboticaMovil/p4_global_nav.html">Read how I did it (Spanish)<span class="sr">: Reaching any point in a city</span></a></li></ul>
+    <p class="also">With teammates I have also built <a href="https://github.com/JustoDario/ASR-DeliverPackage">a Kobuki that delivers parcels and takes voice orders</a> (ROS 2 and behaviour trees) and GuideMeNow, a website and app that lets tour guides talk to their group in real time.</p>
+  </div>
+</section>
+
+<section class="skills wrap" id="habilidades">
+  <h2>What I can use and where I have used it</h2>
+  <table>
+    <thead class="sr"><tr><th>Area</th><th>Tools</th><th>Projects</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Robotics</th><td>ROS 2, Nav2, EasyNav, MoveIt, SLAM, odometry, planning, point clouds, Gazebo, URDF</td><td><a href="/en/tfg/">thesis</a>, <a href="/en/calleja/">Calleja</a>, <a href="#mas">more robots</a></td></tr>
+    <tr><th scope="row">Vision and AI</th><td>OpenCV, YOLO, vision-language models, RGB-D cameras, scikit-learn</td><td><a href="/en/tfg/">thesis</a>, <a href="#mas">more robots</a></td></tr>
+    <tr><th scope="row">Languages</th><td>C++, Python, C, Java, Bash, RISC-V assembly</td><td><a href="/en/tfg/">thesis</a>, <a href="#mas">more robots</a></td></tr>
+    <tr><th scope="row">Electronics and control</th><td>ESP32, STM32, Arduino, Raspberry Pi; CAN, UART, I2C, SPI; RTOS; PID, Kalman filter</td><td><a href="/en/calleja/">Calleja</a>, <a href="/en/futbolin/">table football</a>, <a href="#mas">more robots</a></td></tr>
+    <tr><th scope="row">Design and fabrication</th><td>FreeCAD, Blender, 3D printing, assembly</td><td><a href="/en/calleja/">Calleja</a></td></tr>
+    <tr><th scope="row">Systems and tools</th><td>Linux, concurrent programming, networking, Git, CMake, Colcon, gdb, Valgrind</td><td><a href="#mas">more robots</a></td></tr>
+    <tr><th scope="row">Spoken languages</th><td>Native Spanish. English B2 (Cambridge First)</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="about" id="quien">
+  <div class="wrap">
+    <h2>When I picture the future, the first thing that looks different is the robots</h2>
+    <div class="cols">
+      <div>
+        <p>I am excited to be part of that. It is why I study Robotics Software Engineering at Universidad Rey Juan Carlos, graduating in June 2027, and why I do not stop at what the courses ask for.</p>
+        <p>Outside class I am at Robotech, where I lead the football table and take part in a SCARA that plays noughts and crosses, and I sign up for hackathons. The more hands-on tinkering, the better.</p>
+      </div>
+      <ul class="wins">
+        <li><b>1st place</b> Line-follower competition in Embedded Systems, in a pair: the fastest robot on the track.</li>
+        <li><b>2nd place in our track</b> Leukerbad Robotics Hackathon, Switzerland, November 2026.</li>
+        <li><b>Two more hackathons</b> II Hackathon URJC (entrepreneurship) and MAD Hack (blockchain), 2025.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

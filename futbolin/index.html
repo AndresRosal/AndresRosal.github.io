@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un futbolín que quiere jugar solo | Andrés Rosal</title>
+<meta name="description" content="Futbolín autónomo de Robotech, la asociación de robótica de la URJC. Proyecto dirigido por Andrés Rosal: detección de goles, marcador automático y luces.">
+<link rel="canonical" href="https://andresrosal.github.io/futbolin/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/futbolin/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/futbolin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un futbolín que quiere jugar solo | Andrés Rosal">
+<meta property="og:description" content="Futbolín autónomo de Robotech, la asociación de robótica de la URJC. Proyecto dirigido por Andrés Rosal: detección de goles, marcador automático y luces.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="in green">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="who" href="/">Andrés Rosal</a>
+  <nav aria-label="Principal">
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/#habilidades">Habilidades</a>
+    <a href="/#quien">Quién soy</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+  <a class="lang" href="/en/futbolin/" hreflang="en" lang="en">English</a>
+</header>
+<main id="contenido">
+
+<section class="open green">
+  <div class="wrap"><a class="back" href="/#proyectos">Volver a los proyectos</a>
+    <h1>Un futbolín que quiere jugar solo</h1>
+    <p class="lead">Es un proyecto de equipo de Robotech y yo lo dirijo. La idea es que un lado de la mesa lo lleve una máquina y puedas echarle un partido. Empezamos en noviembre de 2026.</p>
+    
+<div class="game" id="futbolin" data-load="futbolin.js">
+  <script type="application/json">{"demo":"SE JUEGA SOLO","live":"EN JUEGO","goal":"¡GOL!","win":"HAS GANADO","lose":"GANA LA MÁQUINA","ready":"LISTO","restart":"Empezar de nuevo"}</script>
+  <div class="board">
+    <p><span>Tú</span><b data-score>0</b></p>
+    <p class="state" data-status role="status"></p>
+    <p><b data-score>0</b><span>La máquina</span></p>
+  </div>
+  <canvas tabindex="0" role="img" aria-label="Futbolín. Flechas arriba y abajo para mover, espacio para chutar."></canvas>
+  <div class="under">
+    <button type="button" class="btn" data-start>Jugar contra la máquina</button>
+    <p class="note">Llevas las amarillas: mueve el ratón o el dedo y pulsa para chutar. A tres goles. Es un juego para esta web, no el programa del futbolín real.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Lo que ya hace</h2>
+  <dl class="parts">
+    <div><dt>Detecta los goles</dt><dd>Una barrera infrarroja en cada portería, con un ESP32 y FreeRTOS. La interrupción solo apunta el instante; una tarea aparte filtra 2 ms para no contar rebotes.</dd></div>
+    <div><dt>Lleva el marcador</dt><dd>Las porterías avisan por MQTT y un panel en Node-RED suma. Solo cuenta el paso de libre a tapado, así no inventa goles al reconectarse.</dd></div>
+    <div><dt>Pone luces</dt><dd>Una tira de 120 LED con siete modos, que también se maneja por MQTT.</dd></div>
+  </dl>
+</section>
+
+
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>Lo que viene</h2>
+    <p>Que las barras se muevan solas: ver la bola, decidir y chutar. Está en fase de diseño.</p>
+  </div>
+  <div>
+    <h2>El equipo</h2>
+    <p>Lo hacemos entre varios socios de Robotech. Yo coordino el proyecto y el diseño. <a href="https://github.com/RoboTech-URJC/Futbolin">Ver el repositorio del equipo</a></p>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Busco prácticas curriculares de 400 horas entre febrero y julio de 2027 en la Comunidad de Madrid. Si tenéis robots, escribidme.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV (PDF)</a></li>
+    </ul>
+    <p class="fine">Los modelos 3D son los de los robots reales. SO-101 de <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, malla simplificada); Calleja, del <a href="https://github.com/JustoDario/stair_climber">repositorio del equipo</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

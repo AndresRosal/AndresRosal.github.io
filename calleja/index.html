@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calleja, el robot que sube escalones | Andrés Rosal</title>
+<meta name="description" content="Robot sin ruedas con dos patas que sube escalones de 178 mm. Diseño de la cabeza, esquema eléctrico y calibración, por Andrés Rosal.">
+<link rel="canonical" href="https://andresrosal.github.io/calleja/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/calleja/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/calleja/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calleja, el robot que sube escalones | Andrés Rosal">
+<meta property="og:description" content="Robot sin ruedas con dos patas que sube escalones de 178 mm. Diseño de la cabeza, esquema eléctrico y calibración, por Andrés Rosal.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="in floor">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="who" href="/">Andrés Rosal</a>
+  <nav aria-label="Principal">
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/#habilidades">Habilidades</a>
+    <a href="/#quien">Quién soy</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+  <a class="lang" href="/en/calleja/" hreflang="en" lang="en">English</a>
+</header>
+<main id="contenido">
+
+<section class="open floor">
+  <div class="wrap"><a class="back" href="/#proyectos">Volver a los proyectos</a>
+    <h1>Calleja sube escalones con dos patas</h1>
+    <p class="lead">El reto de Mecatrónica: un robot propio, sin ruedas y que en reposo cupiera en un cubo de 25 cm, capaz de subir la escalera del laboratorio. Lo hicimos entre cuatro en otoño de 2026.</p>
+  </div>
+  
+<div class="viewer" data-viewer data-load="calleja-3d.js">
+  <canvas id="calleja3d" role="img" aria-label="Modelo 3D de Calleja: una cabeza amarilla con dos patas. Se puede girar arrastrando."></canvas>
+  <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="modes">
+    <div class="seg" role="group" aria-label="Qué mostrar">
+      <button type="button" data-mode="climb" aria-pressed="true">Subir</button>
+      <button type="button" data-mode="crawl" aria-pressed="false">Gatear</button>
+      <button type="button" data-mode="fold" aria-pressed="false">Plegarse</button>
+      <button type="button" data-mode="mine" aria-pressed="false">Mi pieza</button>
+    </div>
+    <p data-note="mine" hidden>En amarillo, la cabeza: la diseñé yo en FreeCAD. Dentro va toda la electrónica.</p>
+    <p data-note="climb">Un escalón de 178 mm, con los movimientos que calibramos en el robot real. A seis veces su velocidad.</p>
+    <p data-note="crawl" hidden>La cabeza se apoya en el suelo y las dos patas empujan a la vez.</p>
+    <p data-note="fold" hidden>Plegado mide 242 × 214 × 125 mm y cabe en el cubo de 25 cm que pedía la asignatura.</p>
+  </div>
+</div>
+</section>
+
+<section class="wrap block">
+  <h2>Cómo sube</h2>
+  <p class="intro">No guarda el equilibrio: se apoya. La cabeza lleva casi todo el peso y dos bolas en la cara que ruedan por la pared del escalón.</p>
+  <ol class="steps">
+    <li><img src="/assets/img/calleja/subida-1.webp" alt="" width="576" height="604" loading="lazy"><h3>Se acerca</h3><p>Gatea hasta la contrahuella empujando con las dos patas a la vez.</p></li>
+    <li><img src="/assets/img/calleja/subida-2.webp" alt="" width="576" height="604" loading="lazy"><h3>Se cuadra</h3><p>Aprieta la cara contra el escalón y queda recto.</p></li>
+    <li><img src="/assets/img/calleja/subida-3.webp" alt="" width="576" height="604" loading="lazy"><h3>Empuja</h3><p>Las patas se estiran y la cabeza rueda hacia arriba por la pared.</p></li>
+    <li><img src="/assets/img/calleja/subida-4.webp" alt="" width="576" height="604" loading="lazy"><h3>Recoge las patas</h3><p>Con la cabeza ya arriba, sube las patas y sigue gateando.</p></li>
+  </ol>
+</section>
+
+
+
+<section class="mine">
+  <div class="wrap duo">
+    <div>
+      <h2>Lo que hice yo</h2>
+      <h3>La cabeza</h3>
+      <p>La diseñé en FreeCAD y pasé por varias versiones. En 139 × 139 × 54 mm tienen que caber batería, Raspberry Pi, controlador de servos y dos reguladores, y además sostener las bolas, la cámara, el sensor de ultrasonidos y los ejes de las patas.</p>
+      <h3>El esquema eléctrico y los componentes</h3>
+      <p>Dos ramas separadas desde la batería: una para los seis servos y otra para la Raspberry Pi. Cuando los servos tiran a la vez la tensión cae, y si compartieran salida la Raspberry se reiniciaría.</p>
+      <h3>Montaje y calibración</h3>
+      <p>Montaje del robot y ajuste de la subida en el robot real, junto a Justo.</p>
+    </div>
+    <div class="headbox" data-load="cabeza-3d.js">
+      <canvas id="cabeza3d" role="img" aria-label="Modelo 3D de la cabeza, con la tapa y la cubierta de la cámara separables"></canvas>
+      <label for="cabeza-abrir">Abrir la cabeza</label>
+      <input type="range" id="cabeza-abrir" min="0" max="100" value="45">
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Cómo se reparte la batería</h2>
+  <div class="scroll"><svg class="wires" viewBox="0 0 1040 300" role="img" aria-label="Esquema: la batería se divide en dos ramas, una con un UBEC para los servos y otra con un convertidor para la Raspberry Pi">
+  <path class="p" d="M170 150H230M370 150H410V66H450M410 150V234H450M630 66H690M630 234H690M870 66H910"/>
+  <path class="d" d="M760 203V97M870 234H910"/>
+  <g class=""><rect x="10" y="119" width="160" height="62" rx="3"/><text x="90" y="146">Batería 2S</text><text class="s" x="90" y="166">7,4 V, 2200 mAh</text></g>
+  <g class=""><rect x="230" y="119" width="140" height="62" rx="3"/><text x="300" y="156">Interruptor</text></g>
+  <g class=""><rect x="450" y="35" width="180" height="62" rx="3"/><text x="540" y="62">UBEC 8 A</text><text class="s" x="540" y="82">5 V para los servos</text></g>
+  <g class=""><rect x="450" y="203" width="180" height="62" rx="3"/><text x="540" y="230">Convertidor</text><text class="s" x="540" y="250">5 V para la Raspberry</text></g>
+  <g class=""><rect x="690" y="35" width="180" height="62" rx="3"/><text x="780" y="62">PCA9685</text><text class="s" x="780" y="82">Reparte los pulsos</text></g>
+  <g class="brain"><rect x="690" y="203" width="180" height="62" rx="3"/><text x="780" y="230">Raspberry Pi 3B</text><text class="s" x="780" y="250">ROS 2</text></g>
+  <g class=""><rect x="910" y="35" width="120" height="62" rx="3"/><text x="970" y="62">6 servos</text><text class="s" x="970" y="82">DS3225</text></g>
+  <g class=""><rect x="910" y="203" width="120" height="62" rx="3"/><text x="970" y="230">Cámara</text><text class="s" x="970" y="250">y ultrasonidos</text></g>
+  <text class="k" x="772" y="156">I2C</text>
+  </svg></div><p class="key"><span class="p"></span>Alimentación <span class="d"></span>Datos</p>
+</section>
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>Qué funciona y qué no</h2>
+    <table class="truth">
+      <tr><th scope="row">Subir un escalón de 178 mm</th><td>Sí, en el robot real</td></tr>
+      <tr><th scope="row">Gatear teledirigido</th><td>Sí, en el robot real</td></tr>
+      <tr><th scope="row">Esquivar un tubo y subir tres escalones sin ayuda</th><td>En simulación: 5 de 5 intentos</td></tr>
+      <tr><th scope="row">Lo mismo en el robot real</th><td class="no">Todavía no lo ha completado</td></tr>
+      <tr><th scope="row">La escalera entera, el día de la demo</th><td class="no">No: no llegó arriba</td></tr>
+    </table>
+    <p>Lo contamos tal cual en el repositorio, con todos los ensayos apuntados, también los que salieron mal.</p>
+  </div>
+  <figure><img src="/assets/img/calleja/cenital.webp" alt="Calleja visto desde arriba subiendo un escalón de madera" width="576" height="1024" loading="lazy"><figcaption>Ensayo sobre un escalón de madera.</figcaption></figure>
+</section>
+
+<section class="wrap block">
+  <h2>El equipo</h2>
+  <p class="intro">Justo Darío Valverde (portavoz: patas, locomoción y simulación), Erik Aymat (visión, autonomía y Raspberry Pi), Juan San Miguel (sensores, LED y unión de cabeza y patas) y yo.</p>
+  <p class="intro">ROS 2 Jazzy, Raspberry Pi 3B, seis servos DS3225, PCA9685, cámara y ultrasonidos. <a href="https://github.com/JustoDario/stair_climber">Ver el repositorio</a></p>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Busco prácticas curriculares de 400 horas entre febrero y julio de 2027 en la Comunidad de Madrid. Si tenéis robots, escribidme.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV (PDF)</a></li>
+    </ul>
+    <p class="fine">Los modelos 3D son los de los robots reales. SO-101 de <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, malla simplificada); Calleja, del <a href="https://github.com/JustoDario/stair_climber">repositorio del equipo</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

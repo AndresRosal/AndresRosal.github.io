@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrés Rosal, robótica software</title>
+<meta name="description" content="Estudiante de 4.º de Ingeniería en Robótica Software en la URJC. Robots que suben escalones, navegan y ven. Busco prácticas de febrero a julio de 2027 en Madrid.">
+<link rel="canonical" href="https://andresrosal.github.io/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrés Rosal, robótica software">
+<meta property="og:description" content="Estudiante de 4.º de Ingeniería en Robótica Software en la URJC. Robots que suben escalones, navegan y ven. Busco prácticas de febrero a julio de 2027 en Madrid.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="home">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="who" href="/">Andrés Rosal</a>
+  <nav aria-label="Principal">
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/#habilidades">Habilidades</a>
+    <a href="/#quien">Quién soy</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+  <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+</header>
+<main id="contenido">
+
+<section class="hero" data-load="hero.js" data-eager>
+  <canvas id="arm" aria-hidden="true"></canvas>
+  <img class="fallback" src="/assets/img/brazo.webp" alt="" width="900" height="900">
+  <div class="say">
+    <h1>Andrés<br>Rosal</h1>
+    <p class="lead">Estudio 4.º de Robótica Software en la URJC. Me gusta que los robots salgan de la pantalla: diseño piezas, las cableo y las hago moverse.</p>
+    <p class="when">Busco prácticas de febrero a julio de 2027.</p>
+    <p class="cta"><a class="btn" href="mailto:a.rosal.2023@alumnos.urjc.es">Escríbeme</a> <a class="btn line" href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV</a></p>
+  </div>
+  <button type="button" id="arm-pick" class="pick">Haz que mueva un bloque</button>
+</section>
+
+<section class="fit wrap">
+  <h2>Por si buscas a alguien para tu equipo</h2>
+  <dl>
+    <div><dt>Cuándo</dt><dd>De febrero a julio de 2027. 400 horas.</dd></div>
+    <div><dt>Cómo</dt><dd>Prácticas curriculares (18 ECTS) con convenio de la URJC.</dd></div>
+    <div><dt>Dónde</dt><dd>Comunidad de Madrid, presencial o híbrido.</dd></div>
+    <div><dt>En qué soy útil</dt><dd>ROS 2, C++ y Python; navegación y visión. Y también CAD, impresión 3D y cableado: en un mismo robot he hecho la carcasa, el esquema eléctrico y parte de la calibración.</dd></div>
+    <div><dt>Qué me tira</dt><dd>Los robots físicos, mejor si llevan IA. Robots móviles, navegación y logística.</dd></div>
+  </dl>
+</section>
+
+<div id="proyectos">
+<section class="feature floor">
+  <div class="wrap head">
+    <h2>Calleja sube escalones con dos patas</h2>
+    <div><p>Un robot sin ruedas, hecho desde cero entre cuatro para Mecatrónica. Gatea, apoya la cara contra el escalón y se empuja hacia arriba. Ha subido un escalón real de 178 mm.</p>
+    <a class="go" href="/calleja/">Ver cómo está hecho</a></div>
+  </div>
+  
+<div class="viewer" data-viewer data-load="calleja-3d.js">
+  <canvas id="calleja3d" role="img" aria-label="Modelo 3D de Calleja: una cabeza amarilla con dos patas. Se puede girar arrastrando."></canvas>
+  <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="modes">
+    <div class="seg" role="group" aria-label="Qué mostrar">
+      <button type="button" data-mode="climb" aria-pressed="true">Subir</button>
+      <button type="button" data-mode="crawl" aria-pressed="false">Gatear</button>
+      <button type="button" data-mode="fold" aria-pressed="false">Plegarse</button>
+      <button type="button" data-mode="mine" aria-pressed="false">Mi pieza</button>
+    </div>
+    <p data-note="mine" hidden>En amarillo, la cabeza: la diseñé yo en FreeCAD. Dentro va toda la electrónica.</p>
+    <p data-note="climb">Un escalón de 178 mm, con los movimientos que calibramos en el robot real. A seis veces su velocidad.</p>
+    <p data-note="crawl" hidden>La cabeza se apoya en el suelo y las dos patas empujan a la vez.</p>
+    <p data-note="fold" hidden>Plegado mide 242 × 214 × 125 mm y cabe en el cubo de 25 cm que pedía la asignatura.</p>
+  </div>
+</div>
+</section>
+
+<section class="feature blue">
+  <div class="wrap head">
+    <h2>Un robot que va a lo que le pides</h2>
+    <div><p>Mi TFG. Le dices «frigorífico», un modelo de visión y lenguaje lo señala en la imagen de la cámara y el robot navega hasta allí. Funciona en simulación, con todo en local.</p>
+    <a class="go" href="/tfg/">Ver cómo funciona</a></div>
+  </div>
+  <div class="wrap">
+<div class="ask" id="tfg-demo" data-load="tfg-demo.js">
+  <script type="application/json">{"photo":"Foto","time":"Tardó {s} s.","objects":{"refrigerator":"frigorífico","sofa":"sofá","television":"televisión","kitchen table":"mesa de cocina","chair":"silla","wardrobe":"armario","trash can":"papelera","bed":"cama","coffee table":"mesa baja","desk":"escritorio"},"hit":["Lo ve y acierta.","El robot iría hacia la línea: ahí está ({o})."],"ghost":["Se lo inventa.","En la foto no hay nada así ({o}), pero lo señala. Por eso el robot tendrá que confirmar al llegar."],"miss":["No lo ve, y sí está.","Falla con esto ({o}): solo asoma una parte."],"none":["No está, y lo sabe.","El robot no se mueve ({o})."]}</script>
+  <div class="shot"><img data-base="/assets/img/tfg/" src="/assets/img/tfg/0018.webp" width="640" height="480" alt="Lo que ve la cámara del robot en la casa simulada"><i class="beam" hidden></i><i class="dot" hidden></i></div>
+  <div class="talk">
+    <h3>Pídele que busque:</h3>
+    <div class="asks"></div>
+    <p class="answer" role="status"><b></b> <span></span></p>
+    <div class="thumbs" role="group" aria-label="Cambiar de foto"></div>
+    <p class="note">Respuestas reales, guardadas de mis pruebas con Qwen3-VL-2B en el portátil, sin tarjeta gráfica.</p>
+  </div>
+</div></div>
+</section>
+
+<section class="feature green">
+  <div class="wrap head">
+    <h2>Un futbolín que quiere jugar solo</h2>
+    <div><p>Dirijo este proyecto en Robotech, la asociación de robótica de la URJC. De momento las porterías ya detectan los goles, el marcador va solo y hay luces. Faltan las barras.</p>
+    <a class="go" href="/futbolin/">Ver en qué punto está</a></div>
+  </div>
+  <div class="wrap">
+<div class="game" id="futbolin" data-load="futbolin.js">
+  <script type="application/json">{"demo":"SE JUEGA SOLO","live":"EN JUEGO","goal":"¡GOL!","win":"HAS GANADO","lose":"GANA LA MÁQUINA","ready":"LISTO","restart":"Empezar de nuevo"}</script>
+  <div class="board">
+    <p><span>Tú</span><b data-score>0</b></p>
+    <p class="state" data-status role="status"></p>
+    <p><b data-score>0</b><span>La máquina</span></p>
+  </div>
+  <canvas tabindex="0" role="img" aria-label="Futbolín. Flechas arriba y abajo para mover, espacio para chutar."></canvas>
+  <div class="under">
+    <button type="button" class="btn" data-start>Jugar contra la máquina</button>
+    <p class="note">Llevas las amarillas: mueve el ratón o el dedo y pulsa para chutar. A tres goles. Es un juego para esta web, no el programa del futbolín real.</p>
+  </div>
+</div></div>
+</section>
+</div>
+
+
+<section class="more" id="mas">
+  <div class="wrap">
+    <h2>Más robots</h2>
+    <div class="filters" role="group" aria-label="Filtrar proyectos"><button type="button" data-filter="" aria-pressed="true">Todos</button><button type="button" data-filter="nav" aria-pressed="false">Navegación y mapas</button><button type="button" data-filter="plan" aria-pressed="false">Planificación</button><button type="button" data-filter="vision" aria-pressed="false">Visión</button><button type="button" data-filter="ia" aria-pressed="false">IA</button><button type="button" data-filter="brazos" aria-pressed="false">Brazos robóticos</button><button type="button" data-filter="elec" aria-pressed="false">Electrónica</button></div>
+    <p class="sr" role="status" data-text="{n} proyectos"></p>
+    <ul class="grid"><li data-tags="brazos ia"><div class="pic"><img src="/assets/img/proyectos/so.webp" alt="Simulación de dos brazos robóticos amarillos delante de un cuadro" loading="lazy"></div><h3>Dos brazos que explican un cuadro</h3><p>Dos SO-101 que hacen de guía con gestos. En equipo, en el hackathon de Leukerbad (Suiza); yo me encargué de entrenar los brazos. Segundo puesto en nuestro track.</p></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/siguelineas.svg" alt="Dibujo de un robot pequeño siguiendo una línea negra" loading="lazy"></div><h3>El siguelíneas más rápido de la clase</h3><p>Arduino para los motores y ESP32 para avisar por WiFi y MQTT. Lo hicimos en pareja y ganamos la competición de Sistemas Empotrados.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/alm.webp" alt="Mapa del almacén con el árbol de rutas exploradas en azul" loading="lazy"></div><h3>Un robot de almacén que mueve estanterías</h3><p>Planifica con OMPL en tres versiones cada vez más realistas: como un punto, con su huella real y como un vehículo que gira como un coche.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p4_almacen.html">Leer cómo lo hice<span class="sr">: Un robot de almacén que mueve estanterías</span></a></li><li data-tags="ia vision"><div class="pic"><img src="/assets/img/proyectos/cond.webp" alt="Coche de Fórmula 1 simulado siguiendo una línea roja" loading="lazy"></div><h3>Un F1 que conduce una red neuronal</h3><p>Una red tipo PilotNet mira la cámara y decide velocidad y giro. Da la vuelta completa sin filtro de color ni PID.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p6_conduccion.html">Leer cómo lo hice<span class="sr">: Un F1 que conduce una red neuronal</span></a></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/mc.webp" alt="Plano de una casa con partículas azules agrupadas alrededor del robot" loading="lazy"></div><h3>Saber dónde estás con 6000 suposiciones</h3><p>Localización Monte Carlo: un filtro de partículas descarta las posiciones que no cuadran con lo que ve el láser hasta dar con el robot.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p5_montecarlo.html">Leer cómo lo hice<span class="sr">: Saber dónde estás con 6000 suposiciones</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/park.webp" alt="Coche amarillo maniobrando para aparcar entre dos coches blancos, visto desde arriba" loading="lazy"></div><h3>Un coche que aparca solo</h3><p>Busca hueco con un LiDAR 3D, maniobra marcha atrás y se centra entre los dos coches.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p3_autoparking.html">Leer cómo lo hice<span class="sr">: Un coche que aparca solo</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/rover.webp" alt="Rover simulado con un brazo sosteniendo un cubo azul sobre uno rojo" loading="lazy"></div><h3>Un rover que apila cubos</h3><p>Rover con brazo en Gazebo: la base se teleopera y el brazo se mueve con MoveIt.</p><a href="https://github.com/AndresRosal/MS_practica3">Ver el código<span class="sr">: Un rover que apila cubos</span></a></li><li data-tags="nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/map.webp" alt="A la izquierda la nave real; a la derecha, el mapa que construye el robot" loading="lazy"></div><h3>Dibujar el mapa de una nave desconocida</h3><p>El robot explora por su cuenta y construye con el láser un mapa de ocupación probabilístico (Bayes en log-odds).</p><a href="https://andresrosal.github.io/RoboticaMovil/p5_laser_mapping.html">Leer cómo lo hice<span class="sr">: Dibujar el mapa de una nave desconocida</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/cafe.webp" alt="Montaje en protoboard con pantalla LCD azul, sensores y LED encendidos" loading="lazy"></div><h3>Una máquina de café con Arduino</h3><p>Sensores, pantalla y menú de administrador con una máquina de estados, interrupciones y watchdog. Sin un solo delay().</p><a href="https://github.com/AndresRosal/SE_p3">Ver el código<span class="sr">: Una máquina de café con Arduino</span></a></li><li data-tags="vision nav"><div class="pic"><img src="/assets/img/proyectos/dron.webp" alt="Dron simulado sobre el mar junto a una persona en el agua" loading="lazy"></div><h3>Un dron que busca náufragos</h3><p>Barre el mar en espiral, reconoce caras con OpenCV y vuelve al barco a recargar cuando le queda poca batería.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p2_rescate.html">Leer cómo lo hice<span class="sr">: Un dron que busca náufragos</span></a></li><li data-tags="brazos"><div class="pic"><img src="/assets/img/proyectos/scara.webp" alt="Modelo 3D de un brazo SCARA rojo y negro" loading="lazy"></div><h3>Un SCARA que juega al tres en raya</h3><p>Proyecto de Robotech, la asociación de robótica de la URJC, en el que participo.</p></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/asp.webp" alt="Plano de la casa con las zonas limpias en blanco y en verde" loading="lazy"></div><h3>Una aspiradora que no se deja rincones</h3><p>Divide la casa en casillas, la barre en zigzag y calcula con BFS cómo volver a lo que dejó pendiente.</p><a href="https://andresrosal.github.io/Robtica_Servicio/p1_aspiradora.html">Leer cómo lo hice<span class="sr">: Una aspiradora que no se deja rincones</span></a></li><li data-tags="elec"><div class="pic"><img src="/assets/img/proyectos/plc.webp" alt="Cinta transportadora simulada con piezas azules y verdes" loading="lazy"></div><h3>Una estación que clasifica piezas</h3><p>Automatización con un PLC Siemens S7-1200 y Factory I/O, diseñada con GRAFCET. En grupo.</p></li><li data-tags="nav"><div class="pic"><img src="/assets/img/proyectos/obs.webp" alt="Lecturas del láser con flechas de atracción y repulsión" loading="lazy"></div><h3>Esquivar empujando y tirando</h3><p>Campos de potencial: el objetivo atrae al coche y los obstáculos lo repelen.</p><a href="https://andresrosal.github.io/RoboticaMovil/p3_obstacle_avoidance.html">Leer cómo lo hice<span class="sr">: Esquivar empujando y tirando</span></a></li><li data-tags="vision"><div class="pic"><img src="/assets/img/proyectos/f1.webp" alt="Circuito de Montmeló simulado visto desde arriba" loading="lazy"></div><h3>El mismo F1, a la manera clásica</h3><p>Visión con OpenCV y dos PID, uno para el giro y otro para la velocidad.</p><a href="https://andresrosal.github.io/RoboticaMovil/p2_follow_line.html">Leer cómo lo hice<span class="sr">: El mismo F1, a la manera clásica</span></a></li><li data-tags="plan nav" class="wide"><div class="pic"><img src="/assets/img/proyectos/nav.webp" alt="Mapa de calles y, al lado, su mapa de costes" loading="lazy"></div><h3>Llegar a cualquier punto de una ciudad</h3><p>Se marca el destino con un clic, un wavefront calcula el coste de cada calle y el coche baja por él.</p><a href="https://andresrosal.github.io/RoboticaMovil/p4_global_nav.html">Leer cómo lo hice<span class="sr">: Llegar a cualquier punto de una ciudad</span></a></li></ul>
+    <p class="also">También he hecho, en equipo, <a href="https://github.com/JustoDario/ASR-DeliverPackage">un Kobuki que reparte paquetes y atiende por voz</a> (ROS 2 y behavior trees) y GuideMeNow, una web y app para que los guías turísticos hablen en tiempo real con su grupo.</p>
+  </div>
+</section>
+
+<section class="skills wrap" id="habilidades">
+  <h2>Qué sé usar y dónde lo he usado</h2>
+  <table>
+    <thead class="sr"><tr><th>Área</th><th>Herramientas</th><th>Proyectos</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Robótica</th><td>ROS 2, Nav2, EasyNav, MoveIt, SLAM, odometría, planificación, nubes de puntos, Gazebo, URDF</td><td><a href="/tfg/">TFG</a>, <a href="/calleja/">Calleja</a>, <a href="#mas">más robots</a></td></tr>
+    <tr><th scope="row">Visión e IA</th><td>OpenCV, YOLO, modelos de visión y lenguaje, cámaras RGB-D, scikit-learn</td><td><a href="/tfg/">TFG</a>, <a href="#mas">más robots</a></td></tr>
+    <tr><th scope="row">Lenguajes</th><td>C++, Python, C, Java, Bash, ensamblador RISC-V</td><td><a href="/tfg/">TFG</a>, <a href="#mas">más robots</a></td></tr>
+    <tr><th scope="row">Electrónica y control</th><td>ESP32, STM32, Arduino, Raspberry Pi; CAN, UART, I2C, SPI; RTOS; PID, filtro de Kalman</td><td><a href="/calleja/">Calleja</a>, <a href="/futbolin/">futbolín</a>, <a href="#mas">más robots</a></td></tr>
+    <tr><th scope="row">Diseño y fabricación</th><td>FreeCAD, Blender, impresión 3D, montaje</td><td><a href="/calleja/">Calleja</a></td></tr>
+    <tr><th scope="row">Sistemas y herramientas</th><td>Linux, programación concurrente, redes, Git, CMake, Colcon, gdb, Valgrind</td><td><a href="#mas">más robots</a></td></tr>
+    <tr><th scope="row">Idiomas</th><td>Español nativo. Inglés B2 (Cambridge First)</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="about" id="quien">
+  <div class="wrap">
+    <h2>Cuando imagino el futuro, lo primero que veo distinto son los robots</h2>
+    <div class="cols">
+      <div>
+        <p>Me hace ilusión ser parte de eso. Por eso estudio Ingeniería en Robótica Software en la Universidad Rey Juan Carlos, que termino en junio de 2027, y por eso no me quedo en lo que piden las asignaturas.</p>
+        <p>Fuera de clase estoy en Robotech, donde llevo el futbolín y participo en un SCARA que juega al tres en raya, y me apunto a hackathons. Cuanto más cacharreo, mejor.</p>
+      </div>
+      <ul class="wins">
+        <li><b>1.er puesto</b> Competición de siguelíneas de Sistemas Empotrados, en pareja: el robot más rápido del circuito.</li>
+        <li><b>2.º puesto en nuestro track</b> Leukerbad Robotics Hackathon, Suiza, noviembre de 2026.</li>
+        <li><b>Dos hackathons más</b> II Hackathon URJC (emprendimiento) y MAD Hack (blockchain), 2025.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Busco prácticas curriculares de 400 horas entre febrero y julio de 2027 en la Comunidad de Madrid. Si tenéis robots, escribidme.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal.pdf">Descargar CV (PDF)</a></li>
+    </ul>
+    <p class="fine">Los modelos 3D son los de los robots reales. SO-101 de <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, malla simplificada); Calleja, del <a href="https://github.com/JustoDario/stair_climber">repositorio del equipo</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

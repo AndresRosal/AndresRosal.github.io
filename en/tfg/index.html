@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis: a robot that goes to whatever you ask for | Andrés Rosal</title>
+<meta name="description" content="Semantic navigation with vision-language models on EasyNav and ROS 2, running locally with no GPU. Bachelor’s thesis by Andrés Rosal.">
+<link rel="canonical" href="https://andresrosal.github.io/en/tfg/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/tfg/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/tfg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thesis: a robot that goes to whatever you ask for | Andrés Rosal">
+<meta property="og:description" content="Semantic navigation with vision-language models on EasyNav and ROS 2, running locally with no GPU. Bachelor’s thesis by Andrés Rosal.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="in blue">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/#habilidades">Skills</a>
+    <a href="/en/#quien">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/tfg/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="open blue">
+  <div class="wrap"><a class="back" href="/en/#proyectos">Back to projects</a>
+    <h1>A robot that goes to whatever you ask for</h1>
+    <p class="lead">Mobile robots understand coordinates; people understand things. My bachelor’s thesis joins the two: give it the name of an object and the robot works out where it is and goes there.</p>
+    
+<div class="ask" id="tfg-demo" data-load="tfg-demo.js">
+  <script type="application/json">{"photo":"Photo","time":"It took {s} s.","objects":{"refrigerator":"refrigerator","sofa":"sofa","television":"television","kitchen table":"kitchen table","chair":"chair","wardrobe":"wardrobe","trash can":"trash can","bed":"bed","coffee table":"coffee table","desk":"desk"},"hit":["It sees it, and it is right.","The robot would head for the line: there it is ({o})."],"ghost":["It makes it up.","There is no such thing in the photo ({o}), yet it points at it. That is why the robot will have to confirm on arrival."],"miss":["It misses it, and it is there.","It fails with this one ({o}): only part of it shows."],"none":["It is not there, and it knows.","The robot stays put ({o})."]}</script>
+  <div class="shot"><img data-base="/assets/img/tfg/" src="/assets/img/tfg/0018.webp" width="640" height="480" alt="What the robot camera sees in the simulated house"><i class="beam" hidden></i><i class="dot" hidden></i></div>
+  <div class="talk">
+    <h3>Ask it to look for:</h3>
+    <div class="asks"></div>
+    <p class="answer" role="status"><b></b> <span></span></p>
+    <div class="thumbs" role="group" aria-label="Change photo"></div>
+    <p class="note">Real answers, saved from my tests with Qwen3-VL-2B on my laptop, with no graphics card.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>From a word to a destination</h2>
+  <ol class="flow">
+    <li><h3>The order</h3><p>The object name arrives on a ROS 2 topic.</p></li>
+    <li><h3>The look</h3><p>A 2-billion-parameter vision-language model gets the camera photo and answers with a point, or says it cannot see it.</p></li>
+    <li><h3>The ray</h3><p>The column of that point gives a direction. I cast a ray on the map up to the first obstacle.</p></li>
+    <li><h3>The spot</h3><p>I step back along the ray to the first place where the robot fits with some margin.</p></li>
+    <li><h3>The trip</h3><p>EasyNav drives the Kobuki there, facing the object.</p></li>
+  </ol>
+</section>
+
+
+
+<section class="wrap block duo alto wideleft">
+  <figure><img src="/assets/img/tfg/geometry_rays.webp" alt="House map with rays cast towards the sofa, a wall and the refrigerator" width="1532" height="924" loading="lazy"><figcaption>Rays on the map. Blue is the robot, red is where the ray hits and the green arrow is the destination. Pink is where the robot does not fit.</figcaption></figure>
+  <div>
+    <h2>Measure before you navigate</h2>
+    <p>I took 20 photos with the robot camera in a simulated house, marked by hand where everything was and asked the model 74 questions.</p>
+    <table class="truth">
+      <tr><th scope="row">Points correctly at the object when it is there</th><td>29/34 (85 %)</td></tr>
+      <tr><th scope="row">Sees objects that are not there</th><td>6/40 (15 %)</td></tr>
+      <tr><th scope="row">Direction error (median)</th><td>1.2°</td></tr>
+      <tr><th scope="row">First answer about a photo</th><td>about 20 s</td></tr>
+    </table>
+    <p>It is 20 photos of one house: a guide, not a final result. Everything runs on a laptop with no dedicated graphics card.</p>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>The first times it got there</h2>
+  <figure><img src="/assets/img/tfg/visible_target.webp" alt="Six photos with the point the model picks for trash can, refrigerator, sofa and table, and a false alarm for desk" width="1200" height="600" loading="lazy"><figcaption>Trash can, refrigerator and sofa: it reached all three, 23 to 46 seconds after the order. Bottom right, a false alarm: there is no desk and it went to the table.</figcaption></figure>
+</section>
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>What is missing</h2>
+    <ul class="todo">
+      <li>Looking for what is out of sight: if it cannot find the object, look elsewhere and reason where it usually is.</li>
+      <li>Using the depth camera. Today the distance comes from the map, so it drives past objects that are not on it.</li>
+      <li>Confirming on arrival that it went to the right thing.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it is made with</h2>
+    <p>ROS 2 Jazzy, Gazebo, EasyNav, Python, Qwen3-VL-2B and llama.cpp.</p>
+    <p><a href="https://github.com/AndresRosal/TFG_vision_navigation">See the code and all the results</a></p>
+  </div>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

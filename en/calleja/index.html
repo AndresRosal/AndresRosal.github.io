@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calleja, the step-climbing robot | Andrés Rosal</title>
+<meta name="description" content="A wheelless two-legged robot that climbs 178 mm steps. Head design, wiring diagram and calibration by Andrés Rosal.">
+<link rel="canonical" href="https://andresrosal.github.io/en/calleja/">
+<link rel="alternate" hreflang="es" href="https://andresrosal.github.io/calleja/">
+<link rel="alternate" hreflang="en" href="https://andresrosal.github.io/en/calleja/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calleja, the step-climbing robot | Andrés Rosal">
+<meta property="og:description" content="A wheelless two-legged robot that climbs 178 mm steps. Head design, wiring diagram and calibration by Andrés Rosal.">
+<meta property="og:image" content="https://andresrosal.github.io/assets/img/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc914">
+<link rel="icon" href="/assets/img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?my0svktk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrés Rosal","url":"https://andresrosal.github.io","email":"mailto:a.rosal.2023@alumnos.urjc.es","affiliation":"Universidad Rey Juan Carlos","jobTitle":"Estudiante de Ingeniería en Robótica Software","sameAs":["https://github.com/AndresRosal","https://www.linkedin.com/in/andrés-rosal-118835335"]}</script>
+<script type="module" src="/assets/js/main.js?my0svktk"></script>
+</head>
+<body class="in floor">
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="top">
+  <a class="who" href="/en/">Andrés Rosal</a>
+  <nav aria-label="Main">
+    <a href="/en/#proyectos">Projects</a>
+    <a href="/en/#habilidades">Skills</a>
+    <a href="/en/#quien">About</a>
+    <a href="/en/#contacto">Contact</a>
+  </nav>
+  <a class="lang" href="/calleja/" hreflang="es" lang="es">Español</a>
+</header>
+<main id="contenido">
+
+<section class="open floor">
+  <div class="wrap"><a class="back" href="/en/#proyectos">Back to projects</a>
+    <h1>Calleja climbs steps on two legs</h1>
+    <p class="lead">The Mechatronics challenge: our own robot, with no wheels, small enough to fit a 25 cm cube at rest and able to climb the lab staircase. Four of us built it in autumn 2026.</p>
+  </div>
+  
+<div class="viewer" data-viewer data-load="calleja-3d.js">
+  <canvas id="calleja3d" role="img" aria-label="3D model of Calleja: a yellow head with two legs. Drag to rotate."></canvas>
+  <img class="fallback" src="/assets/img/calleja/visor.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="modes">
+    <div class="seg" role="group" aria-label="What to show">
+      <button type="button" data-mode="climb" aria-pressed="true">Climb</button>
+      <button type="button" data-mode="crawl" aria-pressed="false">Crawl</button>
+      <button type="button" data-mode="fold" aria-pressed="false">Fold</button>
+      <button type="button" data-mode="mine" aria-pressed="false">My part</button>
+    </div>
+    <p data-note="mine" hidden>In yellow, the head: I designed it in FreeCAD. All the electronics go inside.</p>
+    <p data-note="climb">A 178 mm step, using the movements we calibrated on the real robot. At six times its speed.</p>
+    <p data-note="crawl" hidden>The head rests on the floor and both legs push at once.</p>
+    <p data-note="fold" hidden>Folded it measures 242 × 214 × 125 mm and fits the 25 cm cube the course required.</p>
+  </div>
+</div>
+</section>
+
+<section class="wrap block">
+  <h2>How it climbs</h2>
+  <p class="intro">It does not balance: it leans. The head carries nearly all the weight and has two ball casters on its face that roll up the riser.</p>
+  <ol class="steps">
+    <li><img src="/assets/img/calleja/subida-1.webp" alt="" width="576" height="604" loading="lazy"><h3>It approaches</h3><p>It crawls to the riser, pushing with both legs at once.</p></li>
+    <li><img src="/assets/img/calleja/subida-2.webp" alt="" width="576" height="604" loading="lazy"><h3>It squares up</h3><p>It presses its face against the step and ends up straight.</p></li>
+    <li><img src="/assets/img/calleja/subida-3.webp" alt="" width="576" height="604" loading="lazy"><h3>It pushes</h3><p>The legs stretch and the head rolls up the wall.</p></li>
+    <li><img src="/assets/img/calleja/subida-4.webp" alt="" width="576" height="604" loading="lazy"><h3>It tucks its legs in</h3><p>With the head on top, it lifts its legs and keeps crawling.</p></li>
+  </ol>
+</section>
+
+
+
+<section class="mine">
+  <div class="wrap duo">
+    <div>
+      <h2>What I did</h2>
+      <h3>The head</h3>
+      <p>I designed it in FreeCAD, over several versions. In 139 × 139 × 54 mm it has to hold the battery, the Raspberry Pi, the servo driver and two regulators, and also carry the casters, the camera, the ultrasonic sensor and the leg axles.</p>
+      <h3>The wiring diagram and the parts</h3>
+      <p>Two separate branches from the battery: one for the six servos and one for the Raspberry Pi. When the servos pull together the voltage drops, and if they shared an output the Raspberry would reboot.</p>
+      <h3>Assembly and calibration</h3>
+      <p>Assembling the robot and tuning the climb on the real one, together with Justo.</p>
+    </div>
+    <div class="headbox" data-load="cabeza-3d.js">
+      <canvas id="cabeza3d" role="img" aria-label="3D model of the head, with removable lid and camera cover"></canvas>
+      <label for="cabeza-abrir">Open the head</label>
+      <input type="range" id="cabeza-abrir" min="0" max="100" value="45">
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>How the battery is shared</h2>
+  <div class="scroll"><svg class="wires" viewBox="0 0 1040 300" role="img" aria-label="Diagram: the battery splits into two branches, one with a UBEC for the servos and one with a converter for the Raspberry Pi">
+  <path class="p" d="M170 150H230M370 150H410V66H450M410 150V234H450M630 66H690M630 234H690M870 66H910"/>
+  <path class="d" d="M760 203V97M870 234H910"/>
+  <g class=""><rect x="10" y="119" width="160" height="62" rx="3"/><text x="90" y="146">2S battery</text><text class="s" x="90" y="166">7.4 V, 2200 mAh</text></g>
+  <g class=""><rect x="230" y="119" width="140" height="62" rx="3"/><text x="300" y="156">Switch</text></g>
+  <g class=""><rect x="450" y="35" width="180" height="62" rx="3"/><text x="540" y="62">UBEC 8 A</text><text class="s" x="540" y="82">5 V for the servos</text></g>
+  <g class=""><rect x="450" y="203" width="180" height="62" rx="3"/><text x="540" y="230">Converter</text><text class="s" x="540" y="250">5 V for the Raspberry</text></g>
+  <g class=""><rect x="690" y="35" width="180" height="62" rx="3"/><text x="780" y="62">PCA9685</text><text class="s" x="780" y="82">Sends the pulses</text></g>
+  <g class="brain"><rect x="690" y="203" width="180" height="62" rx="3"/><text x="780" y="230">Raspberry Pi 3B</text><text class="s" x="780" y="250">ROS 2</text></g>
+  <g class=""><rect x="910" y="35" width="120" height="62" rx="3"/><text x="970" y="62">6 servos</text><text class="s" x="970" y="82">DS3225</text></g>
+  <g class=""><rect x="910" y="203" width="120" height="62" rx="3"/><text x="970" y="230">Camera</text><text class="s" x="970" y="250">and ultrasonic</text></g>
+  <text class="k" x="772" y="156">I2C</text>
+  </svg></div><p class="key"><span class="p"></span>Power <span class="d"></span>Data</p>
+</section>
+
+<section class="wrap block duo alto">
+  <div>
+    <h2>What works and what does not</h2>
+    <table class="truth">
+      <tr><th scope="row">Climbing a 178 mm step</th><td>Yes, on the real robot</td></tr>
+      <tr><th scope="row">Crawling by remote control</th><td>Yes, on the real robot</td></tr>
+      <tr><th scope="row">Going round a pipe and climbing three steps unaided</th><td>In simulation: 5 out of 5 runs</td></tr>
+      <tr><th scope="row">The same on the real robot</th><td class="no">Not completed yet</td></tr>
+      <tr><th scope="row">The whole staircase, on demo day</th><td class="no">No: it did not reach the top</td></tr>
+    </table>
+    <p>We say so in the repository, with every trial logged, including the ones that went wrong.</p>
+  </div>
+  <figure><img src="/assets/img/calleja/cenital.webp" alt="Calleja from above, climbing a wooden step" width="576" height="1024" loading="lazy"><figcaption>A trial on a wooden step.</figcaption></figure>
+</section>
+
+<section class="wrap block">
+  <h2>The team</h2>
+  <p class="intro">Justo Darío Valverde (spokesperson: legs, locomotion and simulation), Erik Aymat (vision, autonomy and Raspberry Pi), Juan San Miguel (sensors, LEDs and the head-to-leg joint) and me.</p>
+  <p class="intro">ROS 2 Jazzy, Raspberry Pi 3B, six DS3225 servos, PCA9685, camera and ultrasonic sensor. <a href="https://github.com/JustoDario/stair_climber">See the repository</a></p>
+</section>
+</main>
+<footer class="contact" id="contacto">
+  <div class="wrap">
+    <h2>Shall we talk?</h2>
+    <p>I am looking for a 400-hour curricular internship between February and July 2027 in the Madrid region. If you have robots, write to me.</p>
+    <a class="mail" href="mailto:a.rosal.2023@alumnos.urjc.es">a.rosal.2023@<wbr>alumnos.urjc.es</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/andrés-rosal-118835335">LinkedIn</a></li>
+      <li><a href="https://github.com/AndresRosal">GitHub</a></li>
+      <li><a href="/assets/cv/CV-Andres-Rosal-EN.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <p class="fine">The 3D models are those of the real robots. SO-101 by <a href="https://github.com/TheRobotStudio/SO-ARM100">The Robot Studio</a> (Apache 2.0, simplified mesh); Calleja, from the <a href="https://github.com/JustoDario/stair_climber">team repository</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

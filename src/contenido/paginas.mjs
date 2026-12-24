@@ -207,7 +207,7 @@ ${mas(_, i, videos, pre)}
 </section>
 
 <section class="writes" id="escribe" data-load="escribe.js">
-  ${json({ hi: _('HOLA', 'HELLO'), busy: _('Escribiendo…', 'Writing…'), ask: _('¿Y tú, de dónde vienes?', 'And where are you from?'), done: _('Encantado, {n}', 'Nice to meet you, {n}'), copy: _('Copiar enlace a este saludo', 'Copy a link to this greeting'), copied: _('Enlace copiado', 'Link copied') })}
+  ${json({ hi: _('HOLA', 'HELLO'), busy: _('Escribiendo…', 'Writing…'), ask: _('¿Y tú, de dónde vienes?', 'And where are you from?'), done: _('Encantado, {n}', 'Nice to meet you, {n}'), copy: _('Copiar enlace a este saludo', 'Copy a link to this greeting'), copied: _('Enlace copiado', 'Link copied'), latin: _('Solo sé escribir en alfabeto latino', 'I can only write in the Latin alphabet') })}
   <canvas role="img" aria-label="${_('Un brazo robótico escribe con un rotulador en una hoja', 'A robot arm writing on a sheet of paper with a marker')}"></canvas>
   <div class="wrap">
     <h2>${_('Te lo escribe el brazo', 'The arm will write it for you')}</h2>

@@ -37,7 +37,7 @@ const px = ([u, v]) => [(u / PW + 0.5) * PX, (v / PH + 0.5) * sheet.height];
 const blank = () => { g.fillStyle = '#fbfcfa'; g.fillRect(0, 0, sheet.width, sheet.height); tex.needsUpdate = true; };
 const ink = (a, b) => { g.strokeStyle = '#16181d'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = weight * PX / PW; g.beginPath(); g.moveTo(...px(a)); g.lineTo(...px(b)); g.stroke(); tex.needsUpdate = true; };
 
-const D = -1.4, REST = { p: new THREE.Vector3(0.2, 0.2, 0.1), a: -0.5 };
+const D = -1.4, REST = { p: new THREE.Vector3(0.23, 0.15, 0.1), a: -0.75 };
 const target = REST.p.clone();
 let pitch = REST.a, weight = 0.004, jobs = [], strokes = [], text = '';
 
@@ -67,7 +67,7 @@ export function write(raw) {
   if (calm) { blank(); for (const s of strokes) { weight = s.w; for (let i = 1; i < s.pts.length; i++) ink(s.pts[i - 1], s.pts[i]); } jobs = []; done(); draw(); }
 }
 function done() {
-  say.textContent = text ? T.done.replace('{n}', text) : T.ask;
+  say.textContent = !text && form.nombre.value.trim() ? T.latin : text ? T.done.replace('{n}', text) : T.ask;
   root.classList.toggle('named', !!text);
   if (text) link.dataset.url = `${location.origin}${location.pathname}?hola=${encodeURIComponent(text)}`;
 }
